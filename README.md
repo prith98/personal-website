@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# personal-website
 
-## Getting Started
+Personal site for [Prith Jaganathan](https://github.com/prith98). Built with Next.js 16, Tailwind v4, deployed on Vercel.
 
-First, run the development server:
+## Editing content
+
+All visible copy lives in **[`src/lib/content.ts`](src/lib/content.ts)** — bio paragraphs, project descriptions, skills, experience, contact links. Edit one file to change every word on the site.
+
+`TODO:` markers flag the bits that still need real content (placeholder bio paragraphs, experience entries, project URLs). Project link fields set to `null` cause those buttons to hide automatically — no broken links shipped.
+
+To add a downloadable resume, drop a PDF at `public/resume.pdf`. Set `resumeUrl: null` in `content.ts` to hide the download button.
+
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploying
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This repo is set up for one-click deploy on Vercel:
 
-## Learn More
+1. Push to a GitHub repo (e.g. `prith98/personal-website`).
+2. On Vercel, **Add New → Project → Import** that repo. Defaults are correct (framework detected as Next.js, build/install commands inferred).
+3. Optional but recommended: set `NEXT_PUBLIC_SITE_URL` to the production URL (e.g. `https://prithjaganathan.com`) so OG images, sitemap, and robots use the right host.
 
-To learn more about Next.js, take a look at the following resources:
+If `NEXT_PUBLIC_SITE_URL` isn't set, the site falls back to `VERCEL_PROJECT_PRODUCTION_URL` (auto-injected by Vercel) for production, and `http://localhost:3000` locally.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+  app/
+    layout.tsx               # fonts, global metadata
+    page.tsx                 # composes all sections
+    globals.css              # Tailwind + theme tokens
+    sitemap.ts               # /sitemap.xml
+    robots.ts                # /robots.txt
+    opengraph-image.tsx      # generated OG image
+  components/
+    Nav.tsx
+    Footer.tsx
+    SectionHeading.tsx
+    sections/
+      Hero.tsx
+      About.tsx
+      Projects.tsx
+      Skills.tsx
+      Experience.tsx
+      Contact.tsx
+  lib/
+    content.ts               # ← edit this
+    site.ts                  # site URL helper
+```
