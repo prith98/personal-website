@@ -34,22 +34,19 @@ export const content = {
 
   about: {
     paragraphs: [
-      // TODO: replace with your own 2–3 sentence bio.
-      "I’m a software engineer who likes shipping things that touch real users and the systems they run on. I move comfortably between product surfaces — React Native, Next.js, design systems — and the backend infrastructure that holds them up.",
-      // TODO: replace or remove this second paragraph.
+      "Full stack engineer with 4 years of experience in backend systems, cloud infrastructure, and applied AI. I move comfortably between product surfaces — React Native, Next.js, mobile UIs — and the backend and infra that hold them up.",
       "Lately I’ve been most interested in the developer-tooling layer for LLM-powered products: making them observable, governable, and cheap enough to ship.",
     ],
-    // TODO: edit or set to null to hide.
     currently:
-      "Currently — building tokenomics, an LLM gateway and control plane.",
+      "Currently — building tokenomics (LLM gateway & control plane) and Steadfast (AI agent reliability harness).",
   },
 
   projects: [
     {
       name: "BetSwipe",
-      tagline: "Swipe-to-predict sports prediction game",
+      tagline: "Swipe-based sports prediction game",
       description:
-        "Mobile + web game over live NFL, NBA, MLB, and ATP tennis. Users join lobbies tied to a specific interval of play and swipe left/right on auto-generated binary questions. Predictions lock when the interval starts and resolve when it finishes, with live scoring and a leaderboard.",
+        "Mobile + web game covering live NFL, NBA, MLB, and ATP tennis. Join lobbies for a game, swipe right or left on binary prediction questions, earn points for correct calls, and compete on the leaderboard. React Native app backed by a Node.js/Express API with live ESPN data.",
       tech: [
         "React Native",
         "Expo",
@@ -57,12 +54,29 @@ export const content = {
         "Node.js",
         "Express",
         "PostgreSQL",
-        "Vercel",
         "Railway",
+        "Vercel",
       ],
       links: {
-        // TODO: paste real URLs when ready. Buttons hide automatically while null.
-        github: null,
+        github: "https://github.com/prith98/betswipe",
+        demo: null,
+      },
+    },
+    {
+      name: "Steadfast",
+      tagline: "AI agent reliability testing harness",
+      description:
+        "End-to-end harness for stress-testing AI agents before production. Runs agents through consistency, robustness, and calibration benchmarks, captures every model call as OpenTelemetry GenAI traces, and produces a static HTML report with bootstrapped 95% confidence intervals. LangGraph adapter included; async clients for Claude, GPT, and Gemini built in.",
+      tech: [
+        "Python",
+        "LangGraph",
+        "OpenTelemetry",
+        "Claude",
+        "GPT",
+        "Gemini",
+      ],
+      links: {
+        github: "https://github.com/prith98/steadfast",
         demo: null,
       },
     },
@@ -80,36 +94,42 @@ export const content = {
         "Fly.io",
       ],
       links: {
-        github: null,
-        demo: null,
+        github: "https://github.com/prith98/tokenomics",
+        demo: "https://tokenomics-gateway.fly.dev/",
       },
     },
   ] satisfies Project[],
 
   skills: {
-    Languages: ["TypeScript", "JavaScript", "Python", "SQL"],
+    Languages: ["TypeScript", "JavaScript", "Python", "Go", "SQL"],
     Frontend: ["React", "Next.js", "React Native", "Expo", "Tailwind CSS"],
-    Backend: ["Node.js", "Express", "PostgreSQL", "Redis", "SQLite"],
-    Infra: ["Docker", "Vercel", "Fly.io", "Railway"],
+    Backend: ["Node.js", "Express", "GraphQL", "PostgreSQL", "Redis", "SQLite"],
+    AI: ["RAG", "LangChain", "LangGraph", "OpenTelemetry", "OpenAI API", "Anthropic API"],
+    Infra: ["Docker", "AWS", "Kubernetes", "Vercel", "Fly.io", "Railway"],
   } as Record<string, string[]>,
 
-  // TODO: replace placeholder entries with your actual experience.
-  // Set to [] to hide the section entirely.
   experience: [
     {
-      role: "TODO: Role",
-      company: "TODO: Company",
-      period: "2024 — Present",
+      role: "Software Engineer",
+      company: "Mint Mobile",
+      period: "2022 — Present",
       bullets: [
-        "TODO: a one-line achievement, ideally with a number.",
-        "TODO: a second one-line achievement.",
+        "Cut API response time 25% and maintained 99.98% uptime migrating a monolithic Node.js retailer platform to microservices on Docker, Kubernetes, and AWS.",
+        "Reduced incident resolution time 50% by integrating AI into observability workflows to correlate distributed logs, traces, and error reports across on-call rotations.",
+        "Built a RAG pipeline over Confluence docs with an LLM conversational interface, improving documentation retrieval speed and developer productivity.",
+        "Updated microservice architecture to meet FCC compliance requirements, supporting the Affordable Connectivity Program rollout for 10,000+ households.",
+        "Reduced critical security vulnerabilities from 8,000 to 1,000 via Snyk integration; hardened account protection for 100,000+ users with salted hashing.",
       ],
     },
     {
-      role: "TODO: Previous role",
-      company: "TODO: Previous company",
-      period: "2022 — 2024",
-      bullets: ["TODO: a one-line achievement."],
+      role: "Software Engineer Intern",
+      company: "Ultra Mobile",
+      period: "March 2022 — September 2022",
+      bullets: [
+        "Established secure SSO across 8 application modules by integrating Okta with NextAuth.js, reducing sign-in friction platform-wide.",
+        "Accelerated the QA cycle 20% per sprint by embedding custom validation scripts in Postman collections and tightening CI/CD feedback loops.",
+        "Built GraphQL resolvers with Prisma and TypeGraphQL; created reusable React/Material UI components (modals, tables, snackbars).",
+      ],
     },
   ] satisfies ExperienceEntry[],
 
