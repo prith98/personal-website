@@ -42,6 +42,8 @@ export type CaseStudy = {
   reasoning: Block[];
   implementation: Block[];
   stack: string[];
+  /** External links. Only add one that is verified reachable. */
+  links?: { label: string; href: string }[];
   outcome: { metrics: Metric[]; body: string[] };
   /** Trade-offs the work accepted. Naming the cost is the credibility. */
   costs?: Block[];

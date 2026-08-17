@@ -159,6 +159,13 @@ export const riftAnalyst: CaseStudy = {
     "Riot API",
   ],
 
+  // Verified reachable and serving the redesigned build, not the old one.
+  // The GitHub repo is deliberately omitted until main carries the redesign —
+  // linking source that contradicts the live product is worse than no link.
+  links: [
+    { label: "Open the live product", href: "https://league-chatbot.vercel.app" },
+  ],
+
   outcome: {
     metrics: [
       { value: "0 of 39", label: "text elements below AA" },

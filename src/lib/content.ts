@@ -105,26 +105,6 @@ export const content = {
         demo: null,
       },
     },
-    {
-      name: "BetSwipe",
-      tagline: "Swipe-based sports prediction game",
-      description:
-        "Mobile + web game covering live NFL, NBA, MLB, and ATP tennis. Join lobbies for a game, swipe right or left on binary prediction questions, earn points for correct calls, and compete on the leaderboard. React Native app backed by a Node.js/Express API with live ESPN data.",
-      tech: [
-        "React Native",
-        "Expo",
-        "TypeScript",
-        "Node.js",
-        "Express",
-        "PostgreSQL",
-        "Railway",
-        "Vercel",
-      ],
-      links: {
-        github: "https://github.com/prith98/betswipe",
-        demo: null,
-      },
-    },
   ] satisfies Project[],
 
   skills: {

@@ -34,15 +34,36 @@ export function CaseStudyHeader({ study }: { study: CaseStudy }) {
       </p>
 
       <div
-        className="animate-rise mt-10 flex items-baseline gap-3 border-t border-rule pt-6"
+        className="animate-rise mt-10 flex flex-wrap items-baseline gap-x-6 gap-y-4 border-t border-rule pt-6"
         style={{ animationDelay: "240ms" }}
       >
-        <span className="font-serif text-5xl tracking-tight text-accent tabular-nums">
-          {study.headline.value}
+        <span className="flex items-baseline gap-3">
+          <span className="font-serif text-5xl tracking-tight text-accent tabular-nums">
+            {study.headline.value}
+          </span>
+          <span className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted">
+            {study.headline.label}
+          </span>
         </span>
-        <span className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted">
-          {study.headline.label}
-        </span>
+
+        {study.links?.length ? (
+          <span className="ml-auto flex flex-wrap gap-x-5 gap-y-2">
+            {study.links.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-colors hover:bg-accent"
+              >
+                {l.label}
+                <span className="transition-transform duration-300 group-hover:translate-x-0.5">
+                  ↗
+                </span>
+              </a>
+            ))}
+          </span>
+        ) : null}
       </div>
     </header>
   );
