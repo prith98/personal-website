@@ -7,12 +7,13 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return [
-      // The full visual case study is a self-contained static document with its
-      // own design system, served from public/. The rewrite exists only to drop
-      // the .html extension. It cannot collide with /work/[slug], which matches
-      // a single segment.
+      // The Rift Analyst case study is a self-contained static document with
+      // its own design system, served from public/ rather than the shared
+      // template. Returning an array makes these `afterFiles` rewrites, which
+      // are checked before dynamic routes — and the study is filtered out of
+      // generateStaticParams, so /work/[slug] never claims this path.
       {
-        source: "/work/rift-analyst/full",
+        source: "/work/rift-analyst",
         destination: "/work/rift-analyst/full.html",
       },
     ];

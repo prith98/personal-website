@@ -44,6 +44,14 @@ export type CaseStudy = {
   stack: string[];
   /** External links. Only add one that is verified reachable. */
   links?: { label: string; href: string }[];
+  /**
+   * When true, /work/<slug> is served by a self-contained static document in
+   * public/ rather than the shared template. The dynamic route must skip it —
+   * see generateStaticParams — and a rewrite in next.config.ts maps the clean
+   * URL onto the file. The study still appears in listings using the fields
+   * below, so cards keep working unchanged.
+   */
+  selfHosted?: boolean;
   outcome: { metrics: Metric[]; body: string[] };
   /** Trade-offs the work accepted. Naming the cost is the credibility. */
   costs?: Block[];

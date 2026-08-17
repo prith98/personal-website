@@ -19,7 +19,9 @@ const DEMOS = {
 } as const;
 
 export function generateStaticParams() {
-  return caseStudies.map((c) => ({ slug: c.slug }));
+  // Self-hosted studies are served by a static document via a rewrite; the
+  // shared template must not also claim their path.
+  return caseStudies.filter((c) => !c.selfHosted).map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({
@@ -48,7 +50,7 @@ export default async function CaseStudyPage({
 }) {
   const { slug } = await params;
   const study = getCaseStudy(slug);
-  if (!study) notFound();
+  if (!study || study.selfHosted) notFound();
 
   const Demo = study.demo ? DEMOS[study.demo.component] : null;
 

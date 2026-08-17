@@ -6,7 +6,8 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export function generateStaticParams() {
-  return caseStudies.map((c) => ({ slug: c.slug }));
+  // Self-hosted studies carry their own og:image meta.
+  return caseStudies.filter((c) => !c.selfHosted).map((c) => ({ slug: c.slug }));
 }
 
 // Site palette from globals.css, not the cooler greys used by the root card.

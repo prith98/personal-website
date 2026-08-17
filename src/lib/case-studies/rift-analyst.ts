@@ -159,13 +159,10 @@ export const riftAnalyst: CaseStudy = {
     "Riot API",
   ],
 
-  // Verified reachable and serving the redesigned build, not the old one.
-  // The GitHub repo is deliberately omitted until main carries the redesign —
-  // linking source that contradicts the live product is worse than no link.
-  links: [
-    { label: "Read the full visual case study", href: "/work/rift-analyst/full" },
-    { label: "Open the live product", href: "https://league-chatbot.vercel.app" },
-  ],
+  // /work/rift-analyst is the full visual document in public/, not the shared
+  // template. The GitHub repo is deliberately not linked until main carries the
+  // redesign — source that contradicts the live product is worse than no link.
+  selfHosted: true,
 
   outcome: {
     metrics: [
