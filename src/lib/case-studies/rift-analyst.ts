@@ -163,6 +163,7 @@ export const riftAnalyst: CaseStudy = {
   // The GitHub repo is deliberately omitted until main carries the redesign —
   // linking source that contradicts the live product is worse than no link.
   links: [
+    { label: "Read the full visual case study", href: "/work/rift-analyst/full" },
     { label: "Open the live product", href: "https://league-chatbot.vercel.app" },
   ],
 

@@ -48,20 +48,30 @@ export function CaseStudyHeader({ study }: { study: CaseStudy }) {
 
         {study.links?.length ? (
           <span className="ml-auto flex flex-wrap gap-x-5 gap-y-2">
-            {study.links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-colors hover:bg-accent"
-              >
-                {l.label}
-                <span className="transition-transform duration-300 group-hover:translate-x-0.5">
-                  ↗
-                </span>
-              </a>
-            ))}
+            {study.links.map((l, i) => {
+              const external = l.href.startsWith("http");
+              // First link is the primary call to action; the rest are quieter.
+              const primary = i === 0;
+              return (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  {...(external
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                  className={`group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${
+                    primary
+                      ? "bg-foreground text-background hover:bg-accent"
+                      : "border border-rule bg-card/60 text-foreground hover:border-accent/40 hover:text-accent"
+                  }`}
+                >
+                  {l.label}
+                  <span className="transition-transform duration-300 group-hover:translate-x-0.5">
+                    {external ? "↗" : "→"}
+                  </span>
+                </a>
+              );
+            })}
           </span>
         ) : null}
       </div>
