@@ -9,6 +9,10 @@
     "esModuleInterop": true,
     "module": "esnext",
     "moduleResolution": "bundler",
+    // Relative imports inside src/ carry explicit .ts extensions so that
+    // `node --test` (which runs TypeScript natively on Node 24) can resolve
+    // them. Legal because noEmit is true.
+    "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "react-jsx",
