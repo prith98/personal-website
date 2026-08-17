@@ -1,6 +1,7 @@
 import type { CaseStudy } from "./types.ts";
 import { mint } from "./mint.ts";
 import { riftAnalyst } from "./rift-analyst.ts";
+import { paylinq } from "./paylinq.ts";
 
 export type {
   CaseStudy,
@@ -9,9 +10,10 @@ export type {
   Figure,
   DemoKey,
   EvidenceTable,
+  Comparison,
 } from "./types.ts";
 
-export const caseStudies: readonly CaseStudy[] = [mint, riftAnalyst];
+export const caseStudies: readonly CaseStudy[] = [mint, riftAnalyst, paylinq];
 
 export const caseStudySlugs: readonly string[] = caseStudies.map((c) => c.slug);
 

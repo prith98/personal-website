@@ -4,6 +4,14 @@ export type Block = { heading: string; body: string[] };
 
 export type DemoKey = "mint-bolt-on-flow" | "rift-baseline-meter";
 
+/** A before/after screenshot pair from the author's own shipped product. */
+export type Comparison = {
+  heading: string;
+  note: string;
+  before: Figure;
+  after: Figure;
+};
+
 /** A measured before/after table. Numbers, not adjectives. */
 export type EvidenceTable = {
   caption: string;
@@ -58,6 +66,7 @@ export type CaseStudy = {
   evidence?: EvidenceTable[];
   limits?: string[];
   figures?: Figure[];
+  comparisons?: Comparison[];
   demo?: {
     component: DemoKey;
     caption: string;

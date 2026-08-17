@@ -9,6 +9,8 @@ import { ProseBlocks } from "@/components/case-study/ProseBlocks";
 import { MetricRow } from "@/components/case-study/MetricRow";
 import { TagList } from "@/components/case-study/TagList";
 import { EvidenceTable } from "@/components/case-study/EvidenceTable";
+import { FigureImage } from "@/components/case-study/FigureImage";
+import { ComparisonFigure } from "@/components/case-study/ComparisonFigure";
 import { RecreationFrame } from "@/components/demos/RecreationFrame";
 import { MintBoltOnFlow } from "@/components/demos/MintBoltOnFlow";
 import { RiftBaselineMeter } from "@/components/demos/RiftBaselineMeter";
@@ -106,6 +108,11 @@ export default async function CaseStudyPage({
           id="reasoning"
         >
           <ProseBlocks blocks={study.reasoning} />
+
+          {study.comparisons?.map((c) => (
+            <ComparisonFigure key={c.heading} comparison={c} />
+          ))}
+
           {Demo && study.demo ? (
             <RecreationFrame
               caption={study.demo.caption}
@@ -118,6 +125,9 @@ export default async function CaseStudyPage({
 
         <CaseStudySection number={step()} label="Implementation" id="implementation">
           <ProseBlocks blocks={study.implementation} />
+          {study.figures?.map((f) => (
+            <FigureImage key={f.src} figure={f} />
+          ))}
         </CaseStudySection>
 
         {study.costs?.length ? (
