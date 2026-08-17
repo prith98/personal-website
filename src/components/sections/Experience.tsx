@@ -7,7 +7,7 @@ export function Experience() {
 
   return (
     <section className="py-16 sm:py-20">
-      <SectionHeading id="experience" label="Experience" number="04" />
+      <SectionHeading id="experience" label="Experience" number="05" />
       <ol className="relative space-y-10 border-l border-rule pl-6 sm:pl-8">
         {content.experience.map((entry, i) => (
           <Reveal as="li" key={i} delay={i * 80} className="relative">

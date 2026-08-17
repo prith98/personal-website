@@ -7,7 +7,7 @@ export function Skills() {
 
   return (
     <section className="py-16 sm:py-20">
-      <SectionHeading id="skills" label="Skills" number="03" />
+      <SectionHeading id="skills" label="Skills" number="04" />
       <dl className="space-y-7">
         {groups.map(([group, items], i) => (
           <Reveal key={group} delay={i * 60}>

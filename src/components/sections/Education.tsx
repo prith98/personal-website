@@ -7,7 +7,7 @@ export function Education() {
 
   return (
     <section className="py-16 sm:py-20">
-      <SectionHeading id="education" label="Education" number="05" />
+      <SectionHeading id="education" label="Education" number="06" />
       <ol className="space-y-6">
         {content.education.map((entry, i) => (
           <Reveal as="li" key={i} delay={i * 70}>

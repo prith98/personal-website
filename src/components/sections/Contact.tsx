@@ -7,7 +7,7 @@ export function Contact() {
 
   return (
     <section className="py-16 sm:py-20">
-      <SectionHeading id="contact" label="Contact" number="06" />
+      <SectionHeading id="contact" label="Contact" number="07" />
       <Reveal>
         <p className="max-w-2xl font-serif text-3xl leading-tight tracking-tight text-foreground sm:text-5xl">
           Let’s build something.{" "}

@@ -30,24 +30,44 @@ export type EducationEntry = {
 
 export const content = {
   name: "Prith Jaganathan",
-  role: "Software Engineer",
+  role: "Full Stack Software Engineer",
   tagline:
-    "Software engineer building products and the infrastructure that powers them.",
+    "Full stack engineer who takes products from a rough idea through wireframes, interface, and shipped React — and owns the backend underneath.",
 
   hero: {
     headline: "Prith Jaganathan",
-    sub: "Software engineer. I build products end-to-end — from mobile UIs to the infra that runs LLMs in production.",
+    sub: "Full stack engineer. I take products from a rough idea through wireframes, interface, and shipped React — and own the backend underneath them.",
   },
 
   about: {
     paragraphs: [
-      "Full stack engineer with 4 years of experience in backend systems, cloud infrastructure, and applied AI. I move comfortably between product surfaces — React Native, Next.js, mobile UIs — and the backend and infra that hold them up.",
-      "Lately I’ve been most interested in the developer-tooling layer for LLM-powered products: making them observable, governable, and cheap enough to ship.",
+      "Full stack engineer with 4 years of experience building consumer-facing products, most of it on the frontend. I like the part of the job where a vague request becomes a flow, then a set of screens, then something people actually use — and I stay on it through the API design and the database underneath, because the interface and the data model tend to argue with each other and someone has to settle it.",
+      "At Mint Mobile I replaced an SMS shortcode with a web purchase flow: 32 wireframes, four payment paths, 99% completion. At Paylinq I led a creator referral platform from zero and built the member and creator dashboards it runs on.",
+      "I lean on Claude Code and Cursor heavily, and the honest effect is on scope rather than speed: I take on work I would previously have scoped down or handed off — designing in code and throwing away three versions of a screen before committing to one, or building the backend for a surface instead of waiting on someone else's. The judgment about what is worth building is still the job.",
     ],
     currently: null as string | null,
   },
 
   projects: [
+    {
+      name: "Rift Analyst",
+      tagline: "League of Legends analytics, in conversation",
+      description:
+        "Ask about a player and get an interactive card back — SVG radar charts across five performance axes, head-to-head comparisons, champion recommendations, and current-patch tier lists. The hard part was information design: match histories are dense and most stat sites bury the answer, so results stream in as cards shaped around the question rather than as tables. Underneath, a Claude tool loop on the Vercel AI SDK reads typed Riot API clients for ground-truth stats and the OP.GG MCP server for live builds and runes, so meta answers reflect the current patch instead of training data.",
+      tech: [
+        "Next.js",
+        "TypeScript",
+        "SVG Data Viz",
+        "Vercel AI SDK",
+        "Claude",
+        "MCP",
+        "Riot API",
+      ],
+      links: {
+        github: "https://github.com/prith98/league-chatbot",
+        demo: "https://league-chatbot.vercel.app",
+      },
+    },
     {
       name: "tokenomics",
       tagline: "LLM Gateway & Control Plane",
@@ -86,25 +106,6 @@ export const content = {
       },
     },
     {
-      name: "Rift Analyst",
-      tagline: "League of Legends AI agent",
-      description:
-        "Conversational agent that analyzes League of Legends players, compares them head-to-head, recommends champions, and answers current-patch meta questions. Built on the Vercel AI SDK with Claude Haiku 4.5 running a tool loop over two data sources: typed Riot Games API clients for ground-truth player stats, and the OP.GG MCP server for live builds, runes, and tier lists. Tool results stream back as interactive cards with SVG radar charts, and every meta answer is grounded in the live patch rather than the model's training data.",
-      tech: [
-        "Next.js",
-        "TypeScript",
-        "Vercel AI SDK",
-        "Claude",
-        "MCP",
-        "Riot API",
-        "Vercel",
-      ],
-      links: {
-        github: "https://github.com/prith98/league-chatbot",
-        demo: "https://league-chatbot.vercel.app",
-      },
-    },
-    {
       name: "BetSwipe",
       tagline: "Swipe-based sports prediction game",
       description:
@@ -127,18 +128,31 @@ export const content = {
   ] satisfies Project[],
 
   skills: {
-    Backend: ["Node.js", "Next.js", "GraphQL", "Prisma", "Apollo", "Express", "Python", "Go", "RESTful APIs"],
-    "AI/ML": ["RAG", "LangChain", "LangGraph", "Vector Databases", "Claude", "Mistral", "Llama", "LoRA", "Model Monitoring", "Agentic Workflows"],
-    Frontend: ["TypeScript", "JavaScript", "React", "React Native", "Redux", "Tailwind CSS", "Material UI"],
+    "Frontend & Design": ["TypeScript", "JavaScript", "React", "Next.js", "React Native", "Tailwind CSS", "Material UI", "Redux", "Figma", "Responsive Design"],
+    Backend: ["Node.js", "GraphQL", "Prisma", "Apollo", "Express", "PostgreSQL", "Python", "Go", "RESTful APIs"],
+    "AI/ML": ["Claude", "Cursor", "RAG", "LangChain", "LangGraph", "Vector Databases", "Agentic Workflows", "Model Monitoring"],
     "Dev Tools": ["AWS", "Kubernetes", "Docker", "Snyk", "Datadog", "OpenSearch", "Cypress", "Jest", "Git", "Postman"],
   } as Record<string, string[]>,
 
   experience: [
     {
+      role: "AI Software Engineer",
+      company: "Paylinq",
+      period: "June 2026 — Present",
+      bullets: [
+        "Led 0→1 development of the Creator Program, owning product design, database architecture, backend APIs, and the React frontend for a referral platform paying creators commission on customer sign-ups.",
+        "Designed and built the member and creator dashboards, including the referral attribution model — clicked, signed up, booking started, qualified — rendered as the interface itself.",
+        "Owned end-to-end integration of the Expedia and Tremendous APIs, launching booking and rewards experiences that increased customer bookings and drove incremental revenue.",
+        "Ran A/B tests with Optimizely across multiple funnels, analyzing conversion, completion, and engagement to identify higher-performing flows.",
+        "Designed and implemented an AI tokenomics gateway over Claude models with dynamic model routing, membership-tier feature gating, usage tracking, and credit enforcement.",
+      ],
+    },
+    {
       role: "Software Engineer",
       company: "Mint Mobile",
-      period: "September 2022 — Present",
+      period: "September 2022 — June 2026",
       bullets: [
+        "Led end-to-end design and development of a new customer transaction flow, creating 32 wireframes and building the responsive React experience from concept through launch; achieved a 99% successful completion rate.",
         "Cut API response time 25% and maintained 99.98% uptime migrating a monolithic Node.js retailer platform to microservices on Docker, Kubernetes, and AWS.",
         "Reduced incident resolution time 50% by integrating AI into observability workflows to correlate distributed logs, traces, and error reports across on-call rotations.",
         "Enhanced internal documentation search by implementing structured retrieval over Confluence data with an LLM conversational interface, improving developer productivity.",
@@ -162,7 +176,7 @@ export const content = {
 
   education: [
     {
-      degree: "B.S., Econometrics — Quantitative Analysis",
+      degree: "B.S., Economics — Quantitative Analysis",
       school: "California Polytechnic State University, San Luis Obispo",
       location: "San Luis Obispo, CA",
       year: "2021",

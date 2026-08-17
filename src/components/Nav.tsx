@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { content } from "@/lib/content";
 
+// Root-relative fragments rather than bare hashes: a bare `#about` resolves
+// against the current document, so it goes nowhere from /work/<slug>.
 const sections = [
-  { href: "#about", label: "About" },
-  { href: "#projects", label: "Projects" },
-  { href: "#skills", label: "Skills" },
-  { href: "#experience", label: "Experience" },
-  { href: "#education", label: "Education" },
-  { href: "#contact", label: "Contact" },
+  { href: "/work", label: "Work" },
+  { href: "/#about", label: "About" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#education", label: "Education" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function Nav() {

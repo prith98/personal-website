@@ -1,6 +1,7 @@
 import { content, type Project } from "@/lib/content";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/Reveal";
+import { TagList } from "@/components/case-study/TagList";
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const { github, demo } = project.links;
@@ -29,16 +30,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           {project.description}
         </p>
 
-        <ul className="mt-5 flex flex-wrap gap-1.5">
-          {project.tech.map((t) => (
-            <li
-              key={t}
-              className="rounded-full border border-rule bg-background/50 px-2.5 py-0.5 font-mono text-[0.7rem] text-muted"
-            >
-              {t}
-            </li>
-          ))}
-        </ul>
+        <div className="mt-5">
+          <TagList items={project.tech} />
+        </div>
 
         {hasLinks ? (
           <div className="mt-6 flex gap-x-5 text-sm">
@@ -72,7 +66,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 export function Projects() {
   return (
     <section className="py-16 sm:py-20">
-      <SectionHeading id="projects" label="Projects" number="02" />
+      <SectionHeading id="projects" label="Side Projects" number="03" />
       <div className="grid gap-4 sm:gap-5">
         {content.projects.map((p, i) => (
           <ProjectCard key={p.name} project={p} index={i} />
