@@ -2,7 +2,16 @@ export type Metric = { value: string; label: string };
 
 export type Block = { heading: string; body: string[] };
 
-export type DemoKey = "mint-bolt-on-flow";
+export type DemoKey = "mint-bolt-on-flow" | "rift-baseline-meter";
+
+/** A measured before/after table. Numbers, not adjectives. */
+export type EvidenceTable = {
+  caption: string;
+  columns: string[];
+  rows: string[][];
+  /** How the numbers were produced. Required — an unsourced table is a claim. */
+  method: string;
+};
 
 /**
  * `kind` drives which label chrome renders around a figure. It has no default
@@ -34,6 +43,15 @@ export type CaseStudy = {
   implementation: Block[];
   stack: string[];
   outcome: { metrics: Metric[]; body: string[] };
+  /** Trade-offs the work accepted. Naming the cost is the credibility. */
+  costs?: Block[];
+  evidence?: EvidenceTable[];
+  limits?: string[];
   figures?: Figure[];
-  demo?: { component: DemoKey; caption: string };
+  demo?: {
+    component: DemoKey;
+    caption: string;
+    /** "sanitized" for employer work, "rebuild" for the author's own project. */
+    variant?: "sanitized" | "rebuild";
+  };
 };
