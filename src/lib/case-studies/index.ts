@@ -1,5 +1,5 @@
 import type { CaseStudy } from "./types.ts";
-import { mint } from "./mint.ts";
+// import { mint } from "./mint.ts"; // unpublished — see caseStudies below
 import { riftAnalyst } from "./rift-analyst.ts";
 import { paylinq } from "./paylinq.ts";
 
@@ -13,7 +13,9 @@ export type {
   Comparison,
 } from "./types.ts";
 
-export const caseStudies: readonly CaseStudy[] = [mint, riftAnalyst, paylinq];
+// `mint` is intentionally unpublished for now — the study is kept intact in
+// ./mint.ts; add it back to this array to restore the card and its page.
+export const caseStudies: readonly CaseStudy[] = [paylinq, riftAnalyst];
 
 export const caseStudySlugs: readonly string[] = caseStudies.map((c) => c.slug);
 

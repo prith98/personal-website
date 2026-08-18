@@ -15,7 +15,7 @@ test("slugs are unique and match the studies", () => {
 });
 
 test("getCaseStudy finds a known slug and rejects an unknown one", () => {
-  assert.equal(getCaseStudy("mint-bolt-on-flow")?.company, "Mint Mobile");
+  assert.equal(getCaseStudy("rift-analyst")?.company, "Personal project");
   assert.equal(getCaseStudy("nope"), undefined);
 });
 

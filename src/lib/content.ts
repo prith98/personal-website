@@ -86,25 +86,26 @@ export const content = {
         demo: "https://tokenomics-gateway.fly.dev/",
       },
     },
-    {
-      name: "Steadfast",
-      tagline: "Open-source AI agent reliability benchmark",
-      description:
-        "Open-source benchmark measuring AI agent reliability across four dimensions — consistency, robustness, calibration, and safety — drawn from the Princeton 2026 framework. Python eval harness with async clients for 5 frontier models, OpenTelemetry GenAI tracing (Langfuse / Phoenix / Datadog), and OpenAI Agents SDK + LangGraph adapters. Every metric ships with bootstrapped 95% CIs over N=10 runs. Ran a 50-task benchmark across customer support, code repair, and multi-hop research; published a Next.js leaderboard with per-task drill-downs and long-context degradation curves.",
-      tech: [
-        "Python",
-        "LangGraph",
-        "OpenTelemetry",
-        "Claude",
-        "GPT",
-        "Gemini",
-        "Next.js",
-      ],
-      links: {
-        github: "https://github.com/prith98/steadfast",
-        demo: null,
-      },
-    },
+    // Steadfast is hidden for now — uncomment this entry to publish it again.
+    // {
+    //   name: "Steadfast",
+    //   tagline: "Open-source AI agent reliability benchmark",
+    //   description:
+    //     "Open-source benchmark measuring AI agent reliability across four dimensions — consistency, robustness, calibration, and safety — drawn from the Princeton 2026 framework. Python eval harness with async clients for 5 frontier models, OpenTelemetry GenAI tracing (Langfuse / Phoenix / Datadog), and OpenAI Agents SDK + LangGraph adapters. Every metric ships with bootstrapped 95% CIs over N=10 runs. Ran a 50-task benchmark across customer support, code repair, and multi-hop research; published a Next.js leaderboard with per-task drill-downs and long-context degradation curves.",
+    //   tech: [
+    //     "Python",
+    //     "LangGraph",
+    //     "OpenTelemetry",
+    //     "Claude",
+    //     "GPT",
+    //     "Gemini",
+    //     "Next.js",
+    //   ],
+    //   links: {
+    //     github: "https://github.com/prith98/steadfast",
+    //     demo: null,
+    //   },
+    // },
   ] satisfies Project[],
 
   skills: {
