@@ -1,0 +1,625 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style><title>One Accent, Two Surfaces — Prith Jaganathan</title><meta name="description" content="Unifying Paylinq's Creator Partner console with the member product — and deciding what the two surfaces were allowed to disagree about. Audited across 972 text nodes."><meta name="robots" content="index,follow"><meta property="og:title" content="One Accent, Two Surfaces — Paylinq design case study"><meta property="og:description" content="Two surfaces, one system, and a stated boundary between them. Measured before and after across 972 text nodes."><meta property="og:type" content="article"><meta property="og:image" content="/work/paylinq/figure-1.png"><meta name="twitter:card" content="summary_large_image"></head><body><nav style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding:14px 24px;margin:0 -1.5rem 0;background:#181720;border-bottom:1px solid rgba(255,255,255,.13);font:500 13px/1.4 ui-sans-serif,system-ui,sans-serif"><a href="/#work" style="color:#A2A2A7;text-decoration:none">&larr;&nbsp; Prith Jaganathan &middot; Selected work</a><span style="color:#6B6A73">Paylinq &middot; Design case study</span></nav>
+
+<style>
+  /* ============================================================
+     The page runs on the system it documents.
+     Light theme  = the Creator Partner console surface (neutral-50 / white,
+                    INK ramp accents — the deepened hues that survive white).
+     Dark theme   = the member product surface (#0d0d0d, raw brand hues).
+     Same accents, different ink, exactly as lib/brand.ts prescribes.
+     ============================================================ */
+  :root {
+    --ground:    #FAFAFA;
+    --surface:   #FFFFFF;
+    --sunk:      #F2F2F1;
+    --ink:       #181720;
+    --ink-2:     #53525A;
+    --ink-3:     #6B6A73;
+    --hairline:  rgba(24, 23, 32, 0.14);
+    --hairline-2:rgba(24, 23, 32, 0.07);
+    --accent:    #24703C;
+    --accent-hue:#309050;
+    --accent-fill:rgba(48, 144, 80, 0.10);
+    --gold:      #8A6320;
+    --gold-hue:  #C09040;
+    --gold-fill: rgba(192, 144, 64, 0.12);
+    --danger:    #A33A3A;
+    --shadow:    0 1px 2px rgba(24, 23, 32, 0.05);
+
+    --measure: 66ch;
+    --step--1: 0.8125rem;
+    --step-0:  1.0625rem;
+    --step-1:  1.35rem;
+    --step-2:  1.85rem;
+    --step-3:  2.6rem;
+    --step-4:  clamp(2.9rem, 6.5vw, 4.4rem);
+
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:    #0d0d0d;
+      --surface:   #151515;
+      --sunk:      #1b1b1b;
+      --ink:       #E6E5E8;
+      --ink-2:     #A2A2A7;
+      --ink-3:     #8B8B92;
+      --hairline:  rgba(255, 255, 255, 0.13);
+      --hairline-2:rgba(255, 255, 255, 0.07);
+      --accent:    #4EAE6E;
+      --accent-hue:#309050;
+      --accent-fill:rgba(48, 144, 80, 0.16);
+      --gold:      #C09040;
+      --gold-hue:  #C09040;
+      --gold-fill: rgba(192, 144, 64, 0.14);
+      --danger:    #D15B5B;
+      --shadow:    none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground:    #0d0d0d;
+    --surface:   #151515;
+    --sunk:      #1b1b1b;
+    --ink:       #E6E5E8;
+    --ink-2:     #A2A2A7;
+    --ink-3:     #8B8B92;
+    --hairline:  rgba(255, 255, 255, 0.13);
+    --hairline-2:rgba(255, 255, 255, 0.07);
+    --accent:    #4EAE6E;
+    --accent-hue:#309050;
+    --accent-fill:rgba(48, 144, 80, 0.16);
+    --gold:      #C09040;
+    --gold-hue:  #C09040;
+    --gold-fill: rgba(192, 144, 64, 0.14);
+    --danger:    #D15B5B;
+    --shadow:    none;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: var(--step-0);
+    line-height: 1.62;
+    margin: 0;
+    padding: 0 1.5rem 7rem;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1140px; margin: 0 auto; }
+
+  /* prose sits on a reading measure; .wide breaks out of it */
+  .col { max-width: var(--measure); }
+
+  h1, h2, h3 { text-wrap: balance; font-weight: 500; letter-spacing: -0.022em; margin: 0; }
+  h1 { font-size: var(--step-4); line-height: 1.02; letter-spacing: -0.035em; }
+  h2 { font-size: var(--step-2); line-height: 1.15; }
+  h3 { font-size: var(--step-1); line-height: 1.25; }
+  p  { margin: 0; }
+  em.accent { font-style: normal; color: var(--accent); }
+
+  /* eyebrow — the product's own headline voice, carried onto the page about it */
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0;
+  }
+
+  /* ---------- masthead ---------- */
+  header.masthead { padding: 6rem 0 3rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  .standfirst { font-size: var(--step-1); line-height: 1.45; color: var(--ink-2); max-width: 34ch; }
+  .byline {
+    font-family: var(--mono); font-size: var(--step--1); color: var(--ink-3);
+    display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem;
+    border-top: 1px solid var(--hairline); padding-top: 1.25rem; margin-top: 1rem;
+  }
+  .byline b { color: var(--ink-2); font-weight: 500; }
+
+  /* ---------- headline results ---------- */
+  .results {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px; background: var(--hairline);
+    border: 1px solid var(--hairline); border-radius: 12px; overflow: hidden;
+    margin: 1rem 0 4.5rem;
+  }
+  .result { background: var(--surface); padding: 1.4rem 1.5rem; display: flex; flex-direction: column; gap: 0.35rem; }
+  .result .label {
+    font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.11em;
+    text-transform: uppercase; color: var(--ink-3);
+  }
+  .result .figure {
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+    font-size: var(--step-1); letter-spacing: -0.02em; display: flex; align-items: baseline; gap: 0.45rem;
+  }
+  .result .was { color: var(--ink-3); }
+  .result .arrow { color: var(--ink-3); font-size: 0.85em; }
+  .result .now { color: var(--accent); }
+  .result .note { font-size: var(--step--1); color: var(--ink-3); line-height: 1.4; }
+
+  /* ---------- sections ---------- */
+  section { padding: 3.5rem 0; border-top: 1px solid var(--hairline); }
+  section > .col + .col, section > .col + .wide, section > .wide + .col { margin-top: 1.5rem; }
+  .sec-head { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 2rem; }
+  .stack { display: flex; flex-direction: column; gap: 1.15rem; }
+
+  .decision { display: flex; flex-direction: column; gap: 0.9rem; padding: 2.25rem 0; border-top: 1px solid var(--hairline-2); }
+  .decision:first-of-type { border-top: 0; }
+  .decision h3 { max-width: 28ch; }
+
+  /* the cost line — every decision states what it gave up */
+  .cost {
+    font-size: var(--step--1); color: var(--ink-2); line-height: 1.5;
+    border-left: 2px solid var(--gold-hue); padding: 0.15rem 0 0.15rem 1rem; max-width: var(--measure);
+  }
+  .cost b { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.11em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+
+  /* ---------- figures ---------- */
+  figure { margin: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  @media (max-width: 720px) { .pair { grid-template-columns: 1fr; } }
+  .shot { display: flex; flex-direction: column; gap: 0.55rem; }
+  .shot img {
+    width: 100%; height: auto; display: block; border-radius: 8px;
+    border: 1px solid var(--hairline); box-shadow: var(--shadow); background: var(--surface);
+  }
+  .shot .cap {
+    font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-3); display: flex; align-items: center; gap: 0.5rem;
+  }
+  .shot .cap::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+  .shot.is-after .cap { color: var(--accent); }
+  figcaption { font-size: var(--step--1); color: var(--ink-3); line-height: 1.5; max-width: var(--measure); }
+  .pair.tall img { object-fit: contain; }
+
+  /* ---------- tables ---------- */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--hairline); border-radius: 10px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: var(--step--1); }
+  th, td { text-align: left; padding: 0.7rem 1rem; vertical-align: top; }
+  thead th {
+    font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-2); font-weight: 500; border-bottom: 1px solid var(--hairline); white-space: nowrap;
+  }
+  tbody tr + tr td { border-top: 1px solid var(--hairline-2); }
+  tbody td:first-child { color: var(--ink); }
+  td { color: var(--ink-2); line-height: 1.45; }
+  td.num, th.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.num { color: var(--ink); }
+  td.num.gain, .gain { color: var(--accent); }
+  .lede td { font-weight: 500; }
+
+  /* pass / fail reads without colour: filled square fails, hairline ring passes */
+  .mark { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .mark::after { content: ""; width: 8px; height: 8px; flex: none; }
+  .mark.fail::after { background: var(--danger); }
+  .mark.pass::after { border: 1.5px solid var(--accent-hue); border-radius: 50%; }
+  .mark.fail { color: var(--danger); }
+  .mark.pass { color: var(--accent); }
+
+  /* ---------- misc ---------- */
+  code, .m { font-family: var(--mono); font-size: 0.92em; font-variant-numeric: tabular-nums; }
+  code {
+    background: var(--sunk); border: 1px solid var(--hairline-2);
+    border-radius: 4px; padding: 0.08em 0.34em; color: var(--ink);
+  }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent-hue); outline-offset: 3px; border-radius: 3px; }
+  ul.rules { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.6rem; color: var(--ink-2); }
+  ul.rules b { color: var(--ink); font-weight: 500; }
+
+  .limit { display: flex; flex-direction: column; gap: 0.4rem; padding: 1.35rem 0; border-top: 1px solid var(--hairline-2); }
+  .limit:first-of-type { border-top: 0; }
+  .limit h3 { font-size: var(--step-0); font-weight: 500; }
+  .limit p { color: var(--ink-2); font-size: var(--step--1); max-width: var(--measure); }
+
+  .colophon {
+    margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--hairline);
+    font-family: var(--mono); font-size: var(--step--1); color: var(--ink-3); line-height: 1.6; max-width: var(--measure);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .shot img { transition: box-shadow 180ms ease; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Paylinq &middot; Design case study</p>
+    <h1>One accent,<br>two surfaces.</h1>
+    <p class="standfirst">
+      The Creator Partner console had drifted into its own visual language. Unifying it
+      did not mean making it look like the member product &mdash; it meant deciding what
+      the two surfaces were allowed to disagree about.
+    </p>
+    <p class="byline">
+      <span><b>Surface</b> 5 console pages</span>
+      <span><b>Method</b> both builds run side by side</span>
+      <span><b>Audited</b> 972 text nodes</span>
+      <span><b>Viewports</b> 1440&times;900 &middot; 390&times;844</span>
+    </p>
+  </header>
+
+  <div class="results">
+    <div class="result">
+      <span class="label">Text failing WCAG AA</span>
+      <span class="figure"><span class="was">31%</span><span class="arrow">&rarr;</span><span class="now">21%</span></span>
+      <span class="note">147 of 467 nodes &rarr; 108 of 505</span>
+    </div>
+    <div class="result">
+      <span class="label">Status&rarr;colour maps</span>
+      <span class="figure"><span class="was">4</span><span class="arrow">&rarr;</span><span class="now">1</span></span>
+      <span class="note">One table, four tones, ten statuses</span>
+    </div>
+    <div class="result">
+      <span class="label">Nav destinations at 390px</span>
+      <span class="figure"><span class="was">0</span><span class="arrow">&rarr;</span><span class="now">6</span></span>
+      <span class="note">The console had no phone navigation at all</span>
+    </div>
+    <div class="result">
+      <span class="label">Focus indicator contrast</span>
+      <span class="figure"><span class="was">1.19:1</span><span class="arrow">&rarr;</span><span class="now">4.01:1</span></span>
+      <span class="note">Was present in code, invisible on screen</span>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head col">
+      <p class="eyebrow">01 &middot; The starting point</p>
+      <h2>What I inherited</h2>
+    </div>
+    <div class="col stack">
+      <p>
+        The console worked. It also looked like it belonged to a different company than
+        the member dashboard one click away &mdash; steel-blue accents used nowhere else
+        in Paylinq, a navy rail, semibold headings, 1px slate borders. Underneath the
+        mismatch were problems that only show up once you measure.
+      </p>
+    </div>
+
+    <div class="wide" style="margin-top:2rem">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:8.5rem">Area</th><th>Finding</th></tr></thead>
+          <tbody>
+            <tr><td>Semantics</td><td><b>Four separate status&rarr;colour maps</b>, one per page, declared independently. <code>APPROVED</code> (money confirmed) wore the same blue as <code>BOOKING_STARTED</code> and <code>PROCESSING</code> (money still in flight). The identical pending state rendered as an amber <em>pill</em> on Earnings and as bare amber <em>text</em> on the Dashboard.</td></tr>
+            <tr><td>Contrast</td><td><b>147 of 467 text nodes (31%) failed WCAG AA.</b> The two figures a creator opens the page to read were the worst of it: the pending marker at <span class="m">3.20:1</span> and the dollar amount at <span class="m">3.22:1</span>, both against white.</td></tr>
+            <tr><td>Keyboard</td><td>The only focus signal on any field was <code>focus:ring-blue-100</code> over <code>outline-none</code> &mdash; a ring measuring <span class="m">1.19:1</span> against the white field it sits on. WCAG 1.4.11 asks for 3:1. In practice there was no visible focus state.</td></tr>
+            <tr><td>Mobile</td><td>The rail was <code>hidden md:flex</code>. Below 768px the console rendered <b>zero reachable navigation destinations</b> &mdash; no logo, no menu, no way back to the member dashboard. Five pages, four of them unreachable from a phone.</td></tr>
+            <tr><td>Layout</td><td><code>p-6</code> with no measure. On a wide display the payout table's four columns stretched across the full viewport, putting a 6-character date and a 3-character amount at opposite ends of an arm's length of white.</td></tr>
+            <tr><td>Duplication</td><td>17 hand-written <code>&lt;th&gt;</code> tags across <b>8 distinct</b> <code>&lt;td&gt;</code> class strings, 14 hand-rolled metric tiles, two local copies of <code>money()</code>, and 117 uses of the <code>slate</code>/<code>blue</code> palette scattered inline.</td></tr>
+            <tr><td>Voice</td><td>Five pages, five bare <code>&lt;h1&gt;</code>s: &ldquo;Referrals&rdquo;, &ldquo;Earnings &amp; Payouts&rdquo;. The member product next door opens every page with a gold eyebrow over a two-tone headline.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <figure class="wide" style="margin-top:2.5rem">
+      <div class="pair">
+        <div class="shot"><span class="cap">Before</span><img src="/work/paylinq/figure-1.png" alt="The old creator dashboard: a navy rail, steel-blue active navigation, blue chart bars and a blue-tinted metric tile."></div>
+        <div class="shot is-after"><span class="cap">After</span><img src="/work/paylinq/figure-2.png" alt="The new creator dashboard: a near-black rail carrying the referral code, green accents, and a gold eyebrow over a two-tone headline."></div>
+      </div>
+      <figcaption>The dashboard at 1440&times;900, same account, same data. The old rail spent its best real estate on a &ldquo;thank you for being a founding partner&rdquo; card; the new one spends it on the referral code and a copy button.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="sec-head col">
+      <p class="eyebrow">02 &middot; The thesis</p>
+      <h2>The surface is chosen for the work. Everything above it is shared.</h2>
+    </div>
+    <div class="col stack">
+      <p>
+        Paylinq runs two surfaces for two different jobs. A <b>member</b> books a trip and
+        watches purchasing power recover &mdash; an occasional, consumer-facing session on a
+        dark, near-black canvas. A <b>creator</b> reads payout tables: dense rows of dates,
+        statuses and dollar figures, scanned for minutes at a time.
+      </p>
+      <p>
+        The obvious way to stop the drift was to make the console dark like the member
+        dashboard. I didn't, and that is the load-bearing decision here. Sustained reading
+        of dense tabular text is better served by dark text on a light ground, so the
+        console stays light &mdash; and got <em class="accent">lighter</em>, shedding the
+        navy-and-steel-blue chrome that was competing with the data for attention.
+      </p>
+      <p>
+        So the rule is not &ldquo;make them look the same.&rdquo; A status means the same
+        thing on both surfaces, so it wears the same colour on both surfaces. Pending is
+        gold in the member's redemption list and gold in the creator's earnings table.
+        Paid is solid green in both. The palette, type scale, radii, hairline weight and
+        shell all come from one place. Only the ground differs.
+      </p>
+    </div>
+
+    <figure class="wide" style="margin-top:2.5rem">
+      <div class="pair">
+        <div class="shot"><span class="cap">Member &middot; dark, occasional</span><img src="/work/paylinq/figure-3.png" alt="The member dashboard: near-black rail and canvas, a large green purchasing-power figure, gold eyebrow."></div>
+        <div class="shot is-after"><span class="cap">Creator &middot; light, sustained</span><img src="/work/paylinq/figure-4.png" alt="The creator settings page: the same near-black rail and the same eyebrow and headline voice, on a light content surface."></div>
+      </div>
+      <figcaption>Same shell, same voice, same accents &mdash; two grounds. This page runs on the same rule: in a light theme it uses the console's deepened <span class="m">INK</span> ramp, in a dark theme the raw brand hues.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="sec-head col">
+      <p class="eyebrow">03 &middot; Decisions</p>
+      <h2>What changed, and what each change cost</h2>
+    </div>
+
+    <div class="decision">
+      <h3>One file owns the accents, and light surfaces get their own ink</h3>
+      <div class="col stack">
+        <p>
+          <code>lib/brand.ts</code> declares <code>GREEN</code>, <code>GOLD</code> and
+          <code>DANGER</code> once. Nothing else may declare a brand hex. That alone isn't
+          enough, because the brand hues don't survive a white background:
+        </p>
+      </div>
+      <div class="wide" style="max-width:520px">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>On white</th><th class="num">Ratio</th><th>Verdict</th></tr></thead>
+            <tbody>
+              <tr><td><span class="m">GREEN #309050</span></td><td class="num">4.01:1</td><td><span class="mark fail">fails AA</span></td></tr>
+              <tr><td><span class="m">GOLD #C09040</span></td><td class="num">2.87:1</td><td><span class="mark fail">fails badly</span></td></tr>
+              <tr><td><span class="m">DANGER #D15B5B</span></td><td class="num">3.92:1</td><td><span class="mark fail">fails</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="col stack">
+        <p>
+          The member surface can use the raw hues as text because it paints them on
+          near-black. The console cannot. So the file also exports an <code>INK</code>
+          ramp &mdash; the same hues deepened until they clear 4.5:1 on white
+          (<span class="m">#24703C</span>, <span class="m">#8A6320</span>,
+          <span class="m">#A33A3A</span>, all &ge; 5.4:1) &mdash; plus a
+          <code>toneStyle()</code> helper returning the ink, the dot hue, a 10% fill and a
+          30% hairline from one tone name. The hue that identifies a state stays constant;
+          the value adapts to the ground it is printed on.
+        </p>
+      </div>
+      <p class="cost"><b>Cost</b> &nbsp;Two values per accent instead of one, and a rule you have to know &mdash; raw hue on dark, <code>INK</code> on light. It is documented at the top of the file because it is the kind of thing that gets quietly violated six months later.</p>
+    </div>
+
+    <div class="decision">
+      <h3>Ten statuses, one table, four tones</h3>
+      <div class="col stack">
+        <p>The four scattered maps collapsed into a single record with four tones that describe what a state <em>is</em>, not what colour it happens to be:</p>
+        <ul class="rules">
+          <li><b>positive</b> &mdash; settled, earned, delivered. Money that has landed.</li>
+          <li><b>progress</b> &mdash; in flight. Pending verification, processing, mid-funnel.</li>
+          <li><b>neutral</b> &mdash; recorded but inert. Clicked, signed up, voided.</li>
+          <li><b>danger</b> &mdash; failed. Needs someone to look at it.</li>
+        </ul>
+        <p>
+          Two conflicts died with the old maps. <code>APPROVED</code> stopped sharing a
+          colour with <code>PROCESSING</code>, because approved money is settled and
+          processing money is not. And <code>Signed Up</code> stopped being a different
+          grey from <code>Clicked</code> &mdash; an unmotivated distinction between two
+          equally inert rows, which spent a colour to say nothing.
+        </p>
+        <p>
+          Colour is never the only channel. Every pill carries a dot, a label and a form:
+          <b>settled money is the only solid pill; everything else is a soft tint.</b> So
+          Paid reads as different from Approved in greyscale, at a glance, and for a
+          viewer who cannot separate the hues.
+        </p>
+      </div>
+      <figure class="wide" style="margin-top:0.5rem">
+        <div class="pair">
+          <div class="shot"><span class="cap">Before</span><img src="/work/paylinq/figure-5.png" alt="The old earnings table with uppercase PENDING amber, APPROVED blue and PAID green pills."></div>
+          <div class="shot is-after"><span class="cap">After</span><img src="/work/paylinq/figure-6.png" alt="The new earnings table with dotted Pending in gold, Approved in soft green and Paid as a solid green pill."></div>
+        </div>
+        <figcaption>Approved used to share its blue with &ldquo;booking started&rdquo; and &ldquo;processing&rdquo;. Now the only status wearing a solid fill is money that has actually been paid.</figcaption>
+      </figure>
+      <p class="cost"><b>Cost</b> &nbsp;Approved and Paid now sit in the same hue family, one soft and one solid &mdash; a subtler distinction than blue-versus-green. It is the correct subtlety, since both are settled money one step apart, but it asks the reader to notice fill rather than hue.</p>
+    </div>
+
+    <div class="decision">
+      <h3>The console inherited the member shell</h3>
+      <div class="col stack">
+        <p>
+          The rail is now the member dashboard's rail: near-black, sectioned nav grouped
+          into <span class="m">PROGRAM</span> / <span class="m">MONEY</span> /
+          <span class="m">SETTINGS</span>, a green active state, and an identity row pinned
+          to the bottom. The slot where a member sees their purchasing-power balance is
+          where a creator sees the thing they came for &mdash; their referral code, the
+          full link beneath it, and a copy button.
+        </p>
+        <p>
+          That swap is the whole information-architecture argument in one component. The
+          new rail spends its most valuable real estate on the only string the creator
+          needs to leave the page with. <code>aria-current="page"</code> now marks the
+          active item, which the old nav never did &mdash; it signalled the current page
+          with a background colour and nothing else.
+        </p>
+      </div>
+    </div>
+
+    <div class="decision">
+      <h3>Navigation that exists on a phone, and a measure on a desktop</h3>
+      <div class="col stack">
+        <p>
+          The rail changed from <code>hidden md:flex</code> to a flex column that becomes a
+          sticky sidebar only at <code>lg</code>. Below that it collapses into a
+          horizontally scrollable header strip carrying the logo, the partner tier and
+          every destination. On desktop, content is capped at <code>max-w-6xl</code>
+          (1152px) and centred: a four-column payout table does not get better by being
+          2400px wide, it gets harder to track a row across.
+        </p>
+      </div>
+      <figure class="wide" style="margin-top:0.5rem">
+        <div class="pair tall">
+          <div class="shot"><span class="cap">Before &middot; 390px</span><img src="/work/paylinq/figure-7.png" alt="The old console at 390 pixels wide: content only, with no navigation of any kind."></div>
+          <div class="shot is-after"><span class="cap">After &middot; 390px</span><img src="/work/paylinq/figure-8.png" alt="The new console at 390 pixels wide: a near-black header strip with the logo, partner tier and scrollable navigation links."></div>
+        </div>
+        <figcaption>Measured at 390&times;844: <b>0 reachable navigation destinations &rarr; 6.</b> No horizontal overflow in either build.</figcaption>
+      </figure>
+    </div>
+
+    <div class="decision">
+      <h3>One type scale, one weight, and a focus ring you can see</h3>
+      <div class="col stack">
+        <p>
+          The console now uses the member product's steps and a single weight.
+          <code>font-semibold</code> went from 11 uses to zero: emphasis is carried by
+          size, colour and position, never by a heavier face. Headlines adopt the member
+          voice &mdash; a gold eyebrow naming the surface over a two-tone headline saying
+          what it is for &mdash; on all five pages.
+        </p>
+        <p>
+          The old field styling removed the native outline and replaced it with a ring
+          measuring <span class="m">1.19:1</span> against the field: technically present,
+          visually absent. New fields turn their <em>border</em> to
+          <span class="m">GREEN</span> on focus (<span class="m">4.01:1</span>, clearing
+          the 3:1 floor for non-text contrast) with a 25% halo behind it for bulk.
+        </p>
+      </div>
+      <p class="cost"><b>Cost</b> &nbsp;A single weight is quieter than the old semibold headings, and five headlines that mean something had to be written where five bare labels used to do. The focus green is also the primary-button green, so a focused field and a button share a hue &mdash; form and position separate them.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head col">
+      <p class="eyebrow">04 &middot; Evidence</p>
+      <h2>Measured, not asserted</h2>
+    </div>
+    <div class="col stack">
+      <p>
+        Both builds were driven at 1440&times;900 against the same account and the same
+        data &mdash; the current branch on one port, the pre-redesign commit checked out
+        into a worktree on another. A probe walks every text node, resolves its colour
+        (<code>fill</code> for SVG text, <code>color</code> otherwise), composites its
+        actual background stack down from the root, and computes the contrast itself
+        rather than trusting a single declared background.
+      </p>
+    </div>
+
+    <div class="wide" style="margin-top:2rem; display:flex; flex-direction:column; gap:2rem;">
+
+      <figure>
+        <figcaption style="margin-bottom:0.35rem"><b>All five console pages</b></figcaption>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Measure</th><th class="num">Before</th><th class="num">After</th></tr></thead>
+            <tbody>
+              <tr><td>Text nodes audited</td><td class="num">467</td><td class="num">505</td></tr>
+              <tr class="lede"><td>Failing WCAG AA</td><td class="num">147 &middot; 31%</td><td class="num gain">108 &middot; 21%</td></tr>
+              <tr class="lede"><td>Distinct contrast defects, by root cause</td><td class="num">10</td><td class="num gain">6</td></tr>
+              <tr><td>Smallest rendered text</td><td class="num">9.6px</td><td class="num">10px</td></tr>
+              <tr><td>Status&rarr;colour maps in source</td><td class="num">4</td><td class="num gain">1</td></tr>
+              <tr><td>Palette classes used inline (<code>slate</code>/<code>blue</code>)</td><td class="num">117</td><td class="num gain">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </figure>
+
+      <figure>
+        <figcaption style="margin-bottom:0.35rem"><b>The elements a creator actually reads</b></figcaption>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Element</th><th class="num">Before</th><th class="num">After</th></tr></thead>
+            <tbody>
+              <tr><td>Bonus &ldquo;Pending&rdquo; marker</td><td class="num"><span class="mark fail">3.20:1</span></td><td class="num"><span class="mark pass">5.40:1</span></td></tr>
+              <tr><td>Bonus dollar figure</td><td class="num"><span class="mark fail">3.22:1</span></td><td class="num"><span class="mark pass">6.07:1</span></td></tr>
+              <tr><td>Inert status pill (<code>Clicked</code>)</td><td class="num"><span class="mark fail">4.35:1</span></td><td class="num"><span class="mark pass">7.14:1</span></td></tr>
+              <tr><td>Rail email</td><td class="num"><span class="mark fail">3.76:1</span></td><td class="num"><span class="mark pass">7.65:1</span></td></tr>
+              <tr><td>Focus indicator on a field</td><td class="num"><span class="mark fail">1.19:1</span></td><td class="num"><span class="mark pass">4.01:1</span></td></tr>
+              <tr><td>Active nav item</td><td class="num"><span class="mark fail">3.89:1</span></td><td class="num"><span class="mark fail">4.32:1</span></td></tr>
+              <tr><td>Table column header</td><td class="num"><span class="mark fail">2.63:1</span></td><td class="num"><span class="mark fail">2.54:1</span></td></tr>
+              <tr><td>Card sub-label</td><td class="num"><span class="mark fail">2.63:1</span></td><td class="num"><span class="mark fail">2.54:1</span></td></tr>
+              <tr><td>Solid <code>Paid</code> pill / primary button</td><td class="num">&mdash;</td><td class="num"><span class="mark fail">4.01:1</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption>A filled square fails its WCAG threshold; a hairline ring passes. The redesign fixed the money-bearing text and the focus state, and left the small-label ramp exactly where it found it.</figcaption>
+      </figure>
+
+      <figure>
+        <figcaption style="margin-bottom:0.35rem"><b>Failing text nodes, per page</b></figcaption>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Page</th><th class="num">Before</th><th class="num">After</th></tr></thead>
+            <tbody>
+              <tr><td>Dashboard</td><td class="num">48 of 120</td><td class="num gain">30 of 109</td></tr>
+              <tr><td>Referrals</td><td class="num">67 of 200</td><td class="num gain">24 of 212</td></tr>
+              <tr><td>Earnings</td><td class="num">15 of 97</td><td class="num">27 of 113</td></tr>
+              <tr><td>Payouts</td><td class="num">12 of 32</td><td class="num">16 of 41</td></tr>
+              <tr><td>Settings</td><td class="num">5 of 18</td><td class="num">11 of 30</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption>Earnings, Payouts and Settings <em>gained</em> failing nodes, because the rail &mdash; with three 10px section labels at <span class="m">2.52:1</span> &mdash; is now present on every page and every breakpoint, where before it was one navy column contributing almost no text. The redesign lowered the console's total failure rate while spreading one unfixed defect across more pages. Both things are true.</figcaption>
+      </figure>
+
+      <figure>
+        <figcaption style="margin-bottom:0.35rem"><b>Duplication removed</b></figcaption>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>&nbsp;</th><th class="num">Before</th><th class="num">After</th></tr></thead>
+            <tbody>
+              <tr><td>Status&rarr;colour maps</td><td class="num">4</td><td class="num gain">1</td></tr>
+              <tr><td>Literal <code>&lt;th&gt;</code> class strings</td><td class="num">2</td><td class="num gain">0 &mdash; one exported <code>TH</code></td></tr>
+              <tr><td>Literal <code>&lt;td&gt;</code> class strings</td><td class="num">8</td><td class="num gain">0 &mdash; <code>TD</code> / <code>TD_STRONG</code></td></tr>
+              <tr><td>Hand-rolled metric tiles</td><td class="num">14</td><td class="num gain">1 &mdash; <code>MetricCard</code></td></tr>
+              <tr><td>Local <code>money()</code> helpers</td><td class="num">2</td><td class="num gain">1, exported</td></tr>
+              <tr><td><code>font-semibold</code> uses</td><td class="num">11</td><td class="num gain">0</td></tr>
+              <tr><td>Bare <code>&lt;h1&gt;</code> labels</td><td class="num">5</td><td class="num gain">0 &mdash; <code>PanelHeader</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </figure>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head col">
+      <p class="eyebrow">05 &middot; Honest limits</p>
+      <h2>What is still wrong</h2>
+    </div>
+    <div class="wide">
+      <div class="limit">
+        <h3>The secondary-label ramp still fails, and now it fails in more places</h3>
+        <p><code>neutral-400</code> at 12px measures <span class="m">2.54:1</span> on white and <code>neutral-500</code> at 10px measures <span class="m">2.52:1</span> on the rail &mdash; that is every table column header, every card sub-label, every rail section label. It is the single largest remaining defect, it accounts for most of the 108 failures, and it came <em>from</em> the member surface rather than being introduced here. Fixing it is a change to two tokens and would take the console under 20 failing nodes. Highest-value change left.</p>
+      </div>
+      <div class="limit">
+        <h3>The primary button fails at 4.01:1</h3>
+        <p>White on <span class="m">GREEN</span> is under the 4.5:1 floor for 14px text, which affects the &ldquo;Copy link&rdquo; button and the solid <code>Paid</code> pill &mdash; the two most important controls on the surface. Inherited from the member product, so fixing it properly means darkening <span class="m">GREEN</span> for both surfaces or switching those labels to a deeper ink, not a local patch.</p>
+      </div>
+      <div class="limit">
+        <h3>Two hexes still leak</h3>
+        <p><code>CreatorSettingsForm.tsx</code> inlines <span class="m">#309050</span> in <code>focus:border-[#309050]</code>, because a Tailwind arbitrary value cannot read a TypeScript constant. And <code>PaylinqDashboard/index.tsx:958</code> still hardcodes <span class="m">#d15b5b</span> where it should import <code>DANGER</code>. The second is a straightforward miss.</p>
+      </div>
+      <div class="limit">
+        <h3>Tap targets are 36px</h3>
+        <p>Both builds sit under the 44px that WCAG 2.5.5 and the Apple HIG ask for, and the redesign made them 2px smaller, not larger.</p>
+      </div>
+      <div class="limit">
+        <h3>The em-dash placeholder is 1.49:1</h3>
+        <p><code>neutral-300</code> on white for the &ldquo;no bonus yet&rdquo; cell, in both builds. It is decorative and arguably should not be a text node at all &mdash; but it is one, and it is the worst-measuring string in the console.</p>
+      </div>
+      <div class="limit">
+        <h3>No automated regression guard</h3>
+        <p>Every number here was produced by a probe run by hand against two servers. Nothing stops the next contributor from reintroducing a fifth status map. The probe belongs in the repo as a test.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="colophon">
+    Palette, type scale and status tones on this page are the same tokens the console
+    ships: <span class="m">#309050</span> / <span class="m">#C09040</span> on dark,
+    the <span class="m">INK</span> ramp on light. Screenshots captured headless from both
+    builds against one account. Source: <span class="m">docs/creator-console-case-study.md</span>.
+  </p>
+
+</div>
+
+</body></html>

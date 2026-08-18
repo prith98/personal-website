@@ -16,6 +16,10 @@ const nextConfig: NextConfig = {
         source: "/work/rift-analyst",
         destination: "/work/rift-analyst/full.html",
       },
+      {
+        source: "/work/paylinq-surfaces",
+        destination: "/work/paylinq/full.html",
+      },
     ];
   },
 };

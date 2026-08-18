@@ -164,6 +164,12 @@ export const riftAnalyst: CaseStudy = {
   // redesign — source that contradicts the live product is worse than no link.
   selfHosted: true,
 
+  // Surfaced as a secondary button on the listing cards. Verified reachable and
+  // serving the redesigned build.
+  links: [
+    { label: "Open the live product", href: "https://league-chatbot.vercel.app" },
+  ],
+
   outcome: {
     metrics: [
       { value: "0 of 39", label: "text elements below AA" },

@@ -10,18 +10,6 @@ import type { CaseStudy } from "./types.ts";
  *    real and his; the transactions in it are not.
  */
 
-const SHOT = (
-  name: string,
-  alt: string,
-  caption: string,
-): { src: string; alt: string; caption: string; kind: "screenshot"; width: number; height: number } => ({
-  src: `/work/paylinq/${name}.jpg`,
-  alt,
-  caption,
-  kind: "screenshot",
-  width: 1600,
-  height: 795,
-});
 
 export const paylinq: CaseStudy = {
   slug: "paylinq-surfaces",
@@ -31,7 +19,10 @@ export const paylinq: CaseStudy = {
   period: "June 2026 — Present",
   summary:
     "I built the Creator Program from zero and the member dashboard it pays out through. Then I audited my own work across all three surfaces, found they had drifted apart, and started pulling them back onto one system.",
-  headline: { value: "0→1", label: "creator referral platform, in production" },
+  // /work/paylinq-surfaces is the full visual document in public/, not the
+  // shared template. Fields below still feed the Selected Work card.
+  selfHosted: true,
+  headline: { value: "31% → 21%", label: "text failing WCAG AA, across 972 nodes" },
 
   problem: [
     "Paylinq is a spend-back travel product. Book through a partner, and a share of qualifying spend — 1% at the entry tier — accrues as purchasing power you can deploy as a gift card. It is a simple promise with a hard interface problem behind it: the value is small per transaction, delayed, and invisible until it isn't.",
@@ -101,36 +92,6 @@ export const paylinq: CaseStudy = {
     },
   ],
 
-  comparisons: [
-    {
-      heading: "The account area, before and after",
-      note: "Same person, same session, adjacent tasks — but a navy-blue canvas, no sidebar, a right-aligned title, and an orange accent used nowhere else in the product. It now shares the member shell outright.",
-      before: SHOT(
-        "account-before",
-        "Paylinq account page on a navy-blue gradient with a left sub-navigation and a right-aligned heading",
-        "Before — its own canvas, its own accent, no sidebar, and a Save button that stayed disabled.",
-      ),
-      after: SHOT(
-        "account-after",
-        "Paylinq account page on the member dashboard's near-black canvas with the shared sidebar and top bar",
-        "After — member shell, pinned purchasing power, shared headline pattern. Demo data is seeded.",
-      ),
-    },
-    {
-      heading: "The creator metrics surface, before and after",
-      note: "Three of the four findings from the design review, applied. The chart form now matches the data it plots, and one tile carries the emphasis instead of six competing for it.",
-      before: SHOT(
-        "metrics-before",
-        "Creator dashboard with a filled area chart and six equal-weight statistic tiles",
-        "Before — an area chart over discrete events, and six tiles of equal weight, two showing the same value.",
-      ),
-      after: SHOT(
-        "metrics-after",
-        "Creator dashboard with a bar chart and five statistic tiles, one visually emphasised",
-        "After — bars for discrete events, five tiles with a single tinted primary. Demo data is seeded.",
-      ),
-    },
-  ],
 
   implementation: [
     {
@@ -154,23 +115,6 @@ export const paylinq: CaseStudy = {
     },
   ],
 
-  figures: [
-    SHOT(
-      "referral-activity",
-      "Creator referral activity table showing opaque IDs and funnel states",
-      "Referral activity. Opaque IDs only, with the privacy policy stated inline where a creator would think to ask. Demo data is seeded.",
-    ),
-    SHOT(
-      "earnings-states",
-      "Creator earnings page showing pending, approved and paid bonus states",
-      "The bonus lifecycle, with the rule that governs it written above the table rather than in a help centre. Demo data is seeded.",
-    ),
-    SHOT(
-      "member-transactions",
-      "Paylinq member transaction history with recovery amounts per transaction",
-      "The member surface the creator programme pays out through — every transaction shows what it recovered. Demo data is seeded.",
-    ),
-  ],
 
   costs: [
     {
