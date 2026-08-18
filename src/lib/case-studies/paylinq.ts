@@ -1,8 +1,8 @@
 import type { CaseStudy } from "./types.ts";
 
 /**
- * Current employer. Everything here is drawn from surfaces Prith built and
- * from screenshots of his own account.
+ * Current employer. Everything here is drawn from surfaces Prith built or
+ * rebuilt, and from screenshots of his own account.
  *
  * Two constraints, both deliberate:
  *  - No company financials. What shipped, not what the company earns.
@@ -18,28 +18,39 @@ export const paylinq: CaseStudy = {
   role: "AI Software Engineer",
   period: "June 2026 — Present",
   summary:
-    "I built the Creator Program from zero and the member dashboard it pays out through. Then I audited my own work across all three surfaces, found they had drifted apart, and started pulling them back onto one system.",
+    "I built the Creator Program's attribution model, data layer and APIs, and the member dashboard it pays out through. The creator console on top of them was handed to me already built and on its own design system. This is the audit that measured the gap and the redesign that closed it.",
   // /work/paylinq-surfaces is the full visual document in public/, not the
   // shared template. Fields below still feed the Selected Work card.
   selfHosted: true,
   headline: { value: "31% → 21%", label: "text failing WCAG AA, across 972 nodes" },
 
+  cover: {
+    src: "/work/paylinq/figure-3.png",
+    alt: "Paylinq member dashboard: purchasing power, recovery rate, quick actions and a recent transactions table on a dark canvas.",
+    caption: "Member dashboard — purchasing power pinned, recovery rendered per transaction.",
+    kind: "screenshot",
+    width: 1440,
+    height: 900,
+    device: "desktop",
+  },
+
   problem: [
     "Paylinq is a spend-back travel product. Book through a partner, and a share of qualifying spend — 1% at the entry tier — accrues as purchasing power you can deploy as a gift card. It is a simple promise with a hard interface problem behind it: the value is small per transaction, delayed, and invisible until it isn't.",
     "The Creator Program extends that outward. Creators share a permanent referral link, and when someone they referred becomes a paying member, the creator earns a bonus. That means a second product, for a second kind of user, with different questions: where did my referrals go, when do I get paid, and can I trust the number.",
-    "I built both. Which is also how all three surfaces ended up on different design systems — nobody handed off anything, so nothing forced them to agree.",
+    "I built the model underneath both, and the member surfaces on top of it. The creator console came to me already working and already drifted — steel-blue accents used nowhere else in Paylinq, a navy rail, four separate status→colour maps. Three surfaces, three design systems, and nothing forcing them to agree.",
   ],
 
   owned: [
-    "The Creator Program end to end, 0→1 — product design, database architecture, backend APIs, and the React frontend",
+    "The Creator Program's product design, database architecture and backend APIs, 0→1",
     "The member dashboard and account surfaces",
     "The referral attribution model, and the decision to render it as the interface rather than hide it",
     "Integrations with the Expedia and Tremendous APIs behind the booking and rewards experiences",
-    "The design audit across all three surfaces, and the consolidation that followed",
+    "The redesign of the inherited creator console, and the shared system all three surfaces now pull from",
   ],
   collaborated: [
     "Paylinq's brand and product direction are not mine",
     "The tier and pricing model was set by the business",
+    "The creator console was already built when it was handed to me — five working pages, someone else's frontend. What I changed is the system they run on",
   ],
 
   reasoning: [
@@ -67,24 +78,25 @@ export const paylinq: CaseStudy = {
       ],
     },
     {
-      heading: "Then I audited my own work, and it had drifted",
+      heading: "The console I was handed had drifted — and so had one of mine",
       body: [
-        "Three surfaces, built in sequence under delivery pressure, with nobody to disagree with me. The member dashboard was near-black with green and amber. The account area had become navy-blue with an orange accent that appeared nowhere else. The creator portal was light with a steel-blue accent that also appeared nowhere else.",
-        "A member who becomes a creator crossed from one product into what looked like another, through a link in their own sidebar.",
+        "Three surfaces, built in sequence under delivery pressure, and no one forcing them to agree. The member dashboard was near-black with green and amber. The account area had become navy-blue with an orange accent that appeared nowhere else — that one was my own drift, and the clearest error of the three. The creator console arrived light with a steel-blue accent that appeared nowhere else either, a navy rail, semibold headings, and four status→colour maps declared independently.",
+        "A member who becomes a creator crossed from one product into what looked like another, through a link in their own sidebar. Underneath the mismatch were problems that only show up once you measure: 147 of 467 text nodes failing WCAG AA, a focus ring at 1.19:1, and zero reachable navigation destinations below 768px.",
       ],
     },
     {
       heading: "What I unified, and what I deliberately did not",
       body: [
         "The account area was the clear error. It serves the same person, in the same session, doing adjacent things — so it now shares the member shell entirely: same canvas, same sidebar with purchasing power pinned, same top bar, same headline pattern. Six settings sub-tabs collapsed into the two actions people actually came for.",
-        "The creator portal I left light on purpose. A creator checking payouts is doing business — reading tables, tracking income that matters at tax time. A member booking travel is doing something else. Light surfaces read better for sustained table work, and the shift in posture is worth signalling.",
-        "But the split has to be a decision rather than a residue, and right now it is still partly residue. The remaining work is to make the two themes share one system underneath: one brand accent instead of an unexplained steel blue, one type scale, one spacing rhythm, one set of component shapes, and the same status semantics so that pending, approved, and paid mean the same thing on every surface. Consistency within a mode, and a stated boundary between modes — not uniformity for its own sake.",
+        "The console I kept light on purpose, and that is the load-bearing decision. The obvious way to stop the drift was to make it dark like the member dashboard. Sustained reading of dense tabular text is better served by dark text on a light ground, so the console stayed light — and got lighter, shedding the navy-and-steel-blue chrome that was competing with the data for attention. A creator reading payout tables is doing business; a member booking travel is doing something else, and the shift in posture is worth signalling.",
+        "But the split had to become a decision rather than a residue. It now is. One file declares the accents and nothing else may declare a brand hex; ten statuses collapsed into one record of four tones that describe what a state is rather than what colour it happens to be; the console runs the member shell, type scale and headline voice. The rule is not that the two surfaces look the same — it is that a status means the same thing on both, so it wears the same hue on both. Pending is gold in a member's redemption list and gold in a creator's earnings table.",
+        "The catch is that the brand hues do not survive a white background: the green measures 4.01:1 on white, the gold 2.87:1. So the same file exports a deepened INK ramp for light surfaces, all of it clearing 5.4:1. The hue that identifies a state stays constant; the value adapts to the ground it is printed on. Two values per accent instead of one is the price, and a rule someone has to know six months from now.",
       ],
     },
     {
       heading: "The review flagged four things. I changed three.",
       body: [
-        "I ran an AI-assisted design review over the creator dashboard rather than trusting my own eye on work I had been staring at for weeks. It surfaced four problems.",
+        "I ran an AI-assisted design review over the creator dashboard rather than trusting my own eye on a surface I had been rebuilding for weeks. It surfaced four problems.",
         "Three were right, and I fixed them. The earnings chart was a filled area chart plotted over a handful of discrete bonus events, which implied continuous volume that did not exist — it became a bar chart. Six stat tiles carried equal weight with no hierarchy, and two of them showed an identical value; that became five tiles with a single tinted primary. An \"At a glance\" list restated numbers already shown in the tiles above it, and now carries complementary ones instead.",
         "The fourth I rejected. The review flagged Qualified Referrals and Qualified Transactions as redundant because both read 18. They are different measures that happen to coincide at this volume: a referral qualifies on its first qualifying transaction, so today they move together, but they separate the moment one referred member transacts twice. Collapsing them would have been correct for the current data and wrong for next quarter's.",
         "Knowing which of the four to refuse is the part of that exchange that mattered.",
@@ -113,6 +125,13 @@ export const paylinq: CaseStudy = {
         "Approved balances are delivered as gift cards through Tremendous, and the delivery link is surfaced in payout history so a creator can retrieve a card they have misplaced without contacting support.",
       ],
     },
+    {
+      heading: "Most of the console's drift was duplication",
+      body: [
+        "Four status→colour maps, one per page, became a single record. Seventeen hand-written <th> tags across eight distinct <td> class strings became two exported cell components; fourteen hand-rolled metric tiles became one MetricCard; two local money() helpers became one. 117 inline slate/blue palette classes went to zero, eleven uses of font-semibold went to zero, and five bare <h1> labels became one PanelHeader carrying the member product's eyebrow-over-headline voice.",
+        "The rail changed from hidden below 768px to a sticky sidebar at large widths that collapses into a scrollable header strip below it, which is what took phone navigation from zero reachable destinations to six. Content is capped at 1152px on desktop: a four-column payout table does not get better by being 2400px wide, it gets harder to track a row across.",
+      ],
+    },
   ],
 
 
@@ -132,7 +151,7 @@ export const paylinq: CaseStudy = {
     {
       heading: "Two themes cost more than one",
       body: [
-        "Keeping the creator portal light means every shared component needs to work on two surfaces, which is more work than picking one. It only pays off if the shared layer underneath is real — and finishing that is the open item, not a finished claim.",
+        "Keeping the console light means every shared component has to work on two grounds, and every accent carries two values — the raw hue on dark, the deepened ink on light. It only pays off if the shared layer underneath is real. It now is, but which value to use is enforced by documentation rather than by a type error, and that is the kind of rule that gets quietly violated later.",
       ],
     },
   ],
@@ -152,18 +171,20 @@ export const paylinq: CaseStudy = {
 
   outcome: {
     metrics: [
-      { value: "0→1", label: "creator platform shipped" },
-      { value: "3", label: "surfaces owned" },
-      { value: "2 of 3", label: "unified so far" },
+      { value: "4 → 1", label: "status→colour maps in the console" },
+      { value: "0 → 6", label: "nav destinations at 390px" },
+      { value: "117 → 0", label: "inline palette classes" },
     ],
     body: [
       "The Creator Program is live in production with founding creator partners, covering the full path from referral link to attributed signup to gift-card payout. It launched recently enough that I do not yet have attributable performance numbers, and I would rather say that than reach for one.",
-      "The account area now shares the member design system. The creator portal remains deliberately distinct, and the shared foundation underneath it is in progress rather than done.",
+      "The console I inherited now runs the member product's accents, status semantics, type scale and shell, on a light ground it keeps on purpose. Both builds were driven at 1440×900 against the same account and the same data — the current branch on one port, the pre-redesign commit on another — and a probe walked every text node in each: 31% of text failed WCAG AA before, 21% after.",
     ],
   },
 
   limits: [
-    "The creator portal and the member surfaces still do not share a token layer. Until they do, the theme split is a defensible intention rather than an enforced system, and the honest description is two of three surfaces unified.",
+    "The secondary-label ramp still fails, and now it fails in more places. Neutral-400 at 12px measures 2.54:1 and the rail's 10px section labels 2.52:1 — every table column header, every card sub-label, every rail label. It accounts for most of the 108 remaining failures, it came from the member surface rather than from this work, and fixing it is a change to two tokens.",
+    "The primary button sits at 4.01:1, under the 4.5:1 floor for 14px text — which covers the copy-link button and the solid Paid pill, the two most important controls on the surface. Inherited from the member product, so the honest fix is darkening the green on both surfaces rather than patching one.",
+    "Every number here came from a probe run by hand against two servers. Nothing in CI stops the next contributor from reintroducing a fifth status map; the probe belongs in the repo as a test.",
     "Payout history sorts inconsistently — a real bug I found while reviewing these screenshots, and a good argument for looking at your own product with fresh eyes more often than you feel like doing.",
     "Bonus approval is manual. That is appropriate at founding-partner volume and will not survive scale; the refund window it protects should eventually enforce itself.",
   ],

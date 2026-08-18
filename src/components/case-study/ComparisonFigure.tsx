@@ -4,10 +4,10 @@ import { FigureFrame } from "./FigureImage";
 export function ComparisonFigure({ comparison }: { comparison: Comparison }) {
   return (
     <section className="my-10">
-      <h3 className="font-serif text-xl tracking-tight text-foreground">
+      <h3 className="font-display text-[1.1875rem] font-semibold leading-snug tracking-[-0.02em] text-ink">
         {comparison.heading}
       </h3>
-      <p className="mt-2 max-w-2xl leading-relaxed text-foreground/80">
+      <p className="mt-2 max-w-[62ch] text-[0.9375rem] leading-relaxed text-ink-2">
         {comparison.note}
       </p>
 

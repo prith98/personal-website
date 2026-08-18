@@ -1,24 +1,27 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk, JetBrains_Mono, Instrument_Serif } from "next/font/google";
+import { Archivo, Instrument_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { content } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
 
-const hanken = Hanken_Grotesk({
-  variable: "--font-hanken",
+// Display + every numeral on the site. The `wdth` axis is loaded so headlines
+// can run slightly expanded — the scoreboard proportion — while figures stay
+// at normal width so columns of numbers still line up.
+const archivo = Archivo({
+  variable: "--font-archivo",
+  subsets: ["latin"],
+  axes: ["wdth"],
+});
+
+const instrumentSans = Instrument_Sans({
+  variable: "--font-instrument-sans",
   subsets: ["latin"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
   subsets: ["latin"],
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+  weight: ["400", "500"],
 });
 
 const title = `${content.name} — ${content.role}`;
@@ -56,15 +59,19 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${hanken.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${archivo.variable} ${instrumentSans.variable} ${plexMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
-        <div aria-hidden className="ambient" />
-        <div aria-hidden className="grain" />
+      <body className="flex min-h-full flex-col bg-ground text-ink">
         <noscript>
-          {/* Ensure all content is visible if JS is unavailable */}
+          {/* Every reveal is progressive enhancement; without JS, show it all. */}
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}.animate-rise{opacity:1!important;animation:none!important}`}</style>
         </noscript>
+        <a
+          href="#main"
+          className="label sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-surface"
+        >
+          Skip to content
+        </a>
         {children}
       </body>
     </html>

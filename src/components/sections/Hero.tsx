@@ -1,84 +1,127 @@
 import Image from "next/image";
 import { content } from "@/lib/content";
+import { Action } from "@/components/ui/Action";
+import { StatRows } from "@/components/ui/Stat";
+import { RiftBaselineMeter } from "@/components/demos/RiftBaselineMeter";
 
-const [firstName, ...rest] = content.hero.headline.split(" ");
-const lastName = rest.join(" ");
-
+/**
+ * The hero opens with a working component rather than a picture of one.
+ *
+ * The role asks for someone who can "build a prototype, at minimum", so the
+ * most characteristic thing to lead with is something the reader can operate.
+ * The meter also states the site's thesis in one gesture: the same figure
+ * reads two opposite ways depending on the baseline it is measured against.
+ *
+ * The headline runs the full width and the supporting row sits under it —
+ * sharing the row with the meter squeezed it onto three ragged lines.
+ */
 export function Hero() {
+  const { lines, sub, stats, availability } = content.hero;
+
   return (
-    <section className="pt-28 pb-20 sm:pt-36 sm:pb-28">
-      <div className="flex items-start justify-between gap-10">
-        <div className="flex-1 min-w-0">
-          <p
-            className="animate-rise mb-7 inline-flex items-center gap-2.5 rounded-full border border-rule bg-card/60 px-3.5 py-1.5 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-muted"
-            style={{ animationDelay: "0ms" }}
-          >
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+    <section id="top" className="pb-14 pt-10 sm:pt-14 lg:pb-20 lg:pt-16">
+      <div
+        className="animate-rise flex items-center gap-3"
+        style={{ animationDelay: "0ms" }}
+      >
+        <Image
+          src="/headshot.png"
+          alt=""
+          width={80}
+          height={80}
+          priority
+          className="h-10 w-10 rounded-full object-cover object-top ring-1 ring-line"
+        />
+        <div className="min-w-0">
+          <p className="font-display text-sm font-semibold tracking-[-0.01em] text-ink">
+            {content.name}
+          </p>
+          <p className="label mt-0.5 flex items-center gap-1.5">
+            <span aria-hidden className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-70" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
             </span>
-            {content.role}
+            {availability}
           </p>
+        </div>
+      </div>
 
-          <h1
-            className="animate-rise font-serif text-[3.25rem] sm:text-7xl leading-[0.98] tracking-[-0.02em] text-foreground"
-            style={{ animationDelay: "80ms" }}
-          >
-            {firstName}
-            {lastName ? (
-              <>
-                <br />
-                <span className="italic text-accent">{lastName}</span>
-              </>
-            ) : null}
-          </h1>
+      <h1
+        className="animate-rise mt-9 font-display text-[length:var(--step-hero)] font-semibold leading-[0.97] tracking-[-0.04em] text-ink"
+        style={{ animationDelay: "70ms" }}
+      >
+        {lines.map((line, i) => (
+          <span key={line} className={i === 0 ? "block" : "block text-ink-2"}>
+            {line}
+          </span>
+        ))}
+      </h1>
 
+      <div className="mt-12 grid items-start gap-x-16 gap-y-12 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div>
           <p
-            className="animate-rise mt-7 max-w-xl text-lg leading-relaxed text-foreground/80"
-            style={{ animationDelay: "160ms" }}
+            className="animate-rise max-w-[52ch] text-[length:var(--step-lead)] leading-relaxed text-ink-2"
+            style={{ animationDelay: "140ms" }}
           >
-            {content.hero.sub}
+            {sub}
           </p>
 
           <div
-            className="animate-rise mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm"
-            style={{ animationDelay: "240ms" }}
+            className="animate-rise mt-8 flex flex-wrap items-center gap-x-4 gap-y-3"
+            style={{ animationDelay: "210ms" }}
           >
-            <a
-              href="#projects"
-              className="group inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 font-medium text-background transition-colors hover:bg-accent"
+            <Action href="/work" variant="primary">
+              Read the case studies
+            </Action>
+            {content.resumeUrl ? (
+              <Action href={content.resumeUrl} variant="secondary" download>
+                Resume
+              </Action>
+            ) : null}
+            <Action
+              href={`mailto:${content.contact.email}`}
+              variant="quiet"
+              glyph={null}
+              className="ml-1"
             >
-              View projects
-              <span className="transition-transform duration-300 group-hover:translate-y-0.5">
-                ↓
-              </span>
-            </a>
-            <a href="#contact" className="link-underline font-medium">
-              Get in touch
-            </a>
+              {content.contact.email}
+            </Action>
+          </div>
+
+          <div
+            className="animate-rise mt-12 max-w-[30rem]"
+            style={{ animationDelay: "280ms" }}
+          >
+            <StatRows stats={stats} />
           </div>
         </div>
 
-        <div
-          className="animate-rise hidden sm:block flex-shrink-0"
-          style={{ animationDelay: "120ms" }}
-        >
-          <div className="relative">
-            <div
-              aria-hidden
-              className="absolute -inset-2 rounded-full border border-accent/30"
-            />
-            <Image
-              src="/headshot.png"
-              alt="Prith Jaganathan"
-              width={176}
-              height={176}
-              className="relative h-44 w-44 rounded-full object-cover object-top ring-1 ring-rule"
-              priority
-            />
+        <figure className="animate-rise" style={{ animationDelay: "280ms" }}>
+          <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-raised">
+            <div className="flex items-center justify-between gap-3 border-b border-line-2 bg-sunk/50 px-5 py-2.5">
+              <span className="label text-ink">One figure, two roles</span>
+              <span className="label flex items-center gap-1.5 text-accent">
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
+                Live
+              </span>
+            </div>
+            <div className="p-5">
+              <RiftBaselineMeter compact />
+            </div>
           </div>
-        </div>
+          <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-[0.8125rem] text-ink-3">
+            <span>A component from Rift Analyst.</span>
+            <Action
+              href="/work/rift-analyst"
+              variant="quiet"
+              className="text-[0.8125rem]"
+            >
+              How it was designed
+            </Action>
+          </figcaption>
+        </figure>
       </div>
+
     </section>
   );
 }

@@ -1,116 +1,249 @@
 @import "tailwindcss";
 
-/* ----------------------------------------------------------------------------
-   Warm engineering monograph — palette, texture, type, motion
-   --------------------------------------------------------------------------- */
+/* ============================================================================
+   "Instrumented" — the design system for this site.
+
+   The site is built like the products documented on it: a light, cool,
+   information-dense console rather than a magazine. Three laws, all lifted
+   from the Rift Analyst case study's own rules, because a portfolio that
+   argues for a system and then ignores it is not making its case.
+
+   1. Hue is a data channel. Green marks readings — figures, deltas, live
+      state, interactive text. It never touches chrome. Buttons, borders,
+      headings, focus rings and surfaces are all achromatic. That is why the
+      primary button is ink, not accent.
+   2. No figure appears without its baseline. Every quantitative claim renders
+      through <Stat>, which cannot display a value without its label, and
+      renders "was → now" as one typeset unit when a baseline exists.
+   3. Direction survives greyscale. Deltas carry a glyph, not only a colour.
+
+   The page divider is the product's own baseline meter: a hairline with the
+   tick at 1/3, exactly where BASELINE_POSITION puts it in the component.
+   ========================================================================= */
 
 :root {
-  --background: #f6f3ec; /* warm cream paper */
-  --foreground: #1f1b16; /* warm near-black ink */
-  --muted: #837b6e; /* warm taupe */
-  --rule: #e6dfd3; /* warm hairline */
-  --accent: #b8472a; /* terracotta / ember */
-  --accent-strong: #9c3a21;
-  --accent-tint: rgba(184, 71, 42, 0.09);
-  --card: #fbf9f4; /* slightly lifted paper */
+  /* --- surfaces: cool paper, not cream --------------------------------- */
+  --ground: #eff1f4;
+  --surface: #ffffff;
+  --sunk: #e6e9ee;
+
+  /* --- ink ramp (all AA on white at their intended sizes) --------------- */
+  --ink: #101319;
+  --ink-2: #565e6c;
+  --ink-3: #6e7684;
+
+  /* --- hairlines -------------------------------------------------------- */
+  --line: #dde2e9;
+  --line-2: #eaeef3;
+
+  /* --- the data channel ------------------------------------------------- */
+  --accent: #0e7a4a; /* 5.39:1 on white */
+  --amber: #9a6a0c; /* 4.73:1 on white — pending / caution only */
+  /* The same channel, lifted to clear the ink panel: 6.8:1 on --ink. */
+  --accent-on-ink: #45b07a;
+
+  /* --- elevation: 1px line does the work, shadow only confirms it ------- */
+  --shadow-sm: 0 1px 2px rgba(16, 19, 25, 0.05);
+  --shadow-md:
+    0 1px 2px rgba(16, 19, 25, 0.04), 0 10px 28px -14px rgba(16, 19, 25, 0.18);
+  --shadow-lg:
+    0 1px 2px rgba(16, 19, 25, 0.04), 0 28px 64px -30px rgba(16, 19, 25, 0.3);
+
+  /* --- type scale ------------------------------------------------------- */
+  --step-label: 0.6875rem;
+  --step-body: 1rem;
+  --step-lead: 1.0625rem;
+  --step-3: 1.375rem;
+  --step-2: clamp(1.625rem, 2.6vw, 2.125rem);
+  --step-1: clamp(2rem, 4.4vw, 3rem);
+  --step-hero: clamp(2.75rem, 6.6vw, 4.5rem);
+
+  /* Where the baseline tick sits, in the meter and on every page rule. */
+  --baseline-pos: 33.3333%;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-rule: var(--rule);
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-sunk: var(--sunk);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
   --color-accent: var(--accent);
-  --color-accent-strong: var(--accent-strong);
-  --color-card: var(--card);
-  --font-sans: var(--font-hanken);
-  --font-mono: var(--font-jetbrains-mono);
-  --font-serif: var(--font-instrument-serif);
-}
+  --color-amber: var(--amber);
+  --color-accent-on-ink: var(--accent-on-ink);
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
-}
+  --font-display: var(--font-archivo);
+  --font-sans: var(--font-instrument-sans);
+  --font-mono: var(--font-plex-mono);
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  position: relative;
-}
-
-/* Ambient warm glow — a soft, off-center wash behind the page */
-.ambient {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      60rem 40rem at 82% -8%,
-      rgba(184, 71, 42, 0.1),
-      transparent 60%
-    ),
-    radial-gradient(
-      48rem 36rem at 8% 12%,
-      rgba(120, 113, 96, 0.08),
-      transparent 55%
-    );
-}
-
-/* Fine film grain overlay for paper texture */
-.grain {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.45;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-}
-
-/* Selection */
-::selection {
-  background: var(--accent);
-  color: #fbf9f4;
-}
-
-/* Animated link underline — grows from the left on hover */
-.link-underline {
-  position: relative;
-  color: var(--foreground);
-  transition: color 0.25s ease;
-}
-.link-underline::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  height: 1px;
-  width: 100%;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.35s cubic-bezier(0.2, 0.6, 0.2, 1);
-}
-.link-underline:hover {
-  color: var(--accent);
-}
-.link-underline:hover::after {
-  transform: scaleX(1);
+  --shadow-panel: var(--shadow-sm);
+  --shadow-raised: var(--shadow-md);
+  --shadow-float: var(--shadow-lg);
 }
 
 /* ----------------------------------------------------------------------------
-   Motion — staggered load rise + scroll reveal
+   Base
+   --------------------------------------------------------------------------- */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: var(--step-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Figures line up in columns wherever they appear. This is the whole point. */
+.tabular,
+table,
+time,
+.stat-value {
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.021em;
+  text-wrap: balance;
+  line-height: 1.12;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+/* One focus treatment, everywhere. Achromatic, per the hue law. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* An ink outline is invisible on the ink panel. */
+.on-ink
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: var(--surface);
+}
+
+@layer components {
+  /* These live in the components layer on purpose: a Tailwind utility must
+     be able to override them, so `label text-ink` actually darkens the
+     label instead of losing to .label's own colour. */
+
+  /* ----------------------------------------------------------------------------
+     Utility label — the console voice. Small, mono, tracked, uppercase.
+     --------------------------------------------------------------------------- */
+
+  .label {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: var(--step-label);
+    line-height: 1.4;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  /* ----------------------------------------------------------------------------
+     The baseline rule — this site's section divider.
+
+     A hairline with the tick at 1/3, which is exactly where the meter puts the
+     role average. The divider and the data say the same thing.
+     --------------------------------------------------------------------------- */
+
+  .baseline-rule {
+    position: relative;
+    height: 1px;
+    background: var(--line);
+  }
+  .baseline-rule::after {
+    content: "";
+    position: absolute;
+    left: var(--baseline-pos);
+    top: 50%;
+    width: 1px;
+    height: 9px;
+    transform: translate(-50%, -50%);
+    background: var(--ink-3);
+  }
+
+  /* ----------------------------------------------------------------------------
+     Inline link — ink text, accent on hover, underline always present so the
+     affordance does not depend on colour.
+     --------------------------------------------------------------------------- */
+
+  .link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+    transition:
+      color 0.18s ease,
+      text-decoration-color 0.18s ease;
+  }
+  .link:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+
+  /* The same link, on the ink panel. */
+  .link-invert {
+    color: var(--surface);
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.32);
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+    transition:
+      color 0.18s ease,
+      text-decoration-color 0.18s ease;
+  }
+  .link-invert:hover {
+    color: var(--accent-on-ink);
+    text-decoration-color: var(--accent-on-ink);
+  }
+
+  /* ----------------------------------------------------------------------------
+     Prose — used for the long-form passages in About and case studies.
+     --------------------------------------------------------------------------- */
+
+  .prose-body {
+    color: var(--ink-2);
+    font-size: var(--step-lead);
+    line-height: 1.68;
+  }
+  .prose-body > * + * {
+    margin-top: 1.1em;
+  }
+  .prose-body strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Motion — one orchestrated load sequence, then quiet scroll reveals.
    --------------------------------------------------------------------------- */
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -120,15 +253,15 @@ body {
 
 .animate-rise {
   opacity: 0;
-  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation: rise 0.65s cubic-bezier(0.22, 0.68, 0.24, 1) forwards;
 }
 
 [data-reveal] {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(10px);
   transition:
-    opacity 0.7s cubic-bezier(0.2, 0.6, 0.2, 1),
-    transform 0.7s cubic-bezier(0.2, 0.6, 0.2, 1);
+    opacity 0.5s cubic-bezier(0.22, 0.68, 0.24, 1),
+    transform 0.5s cubic-bezier(0.22, 0.68, 0.24, 1);
 }
 [data-reveal].is-visible {
   opacity: 1;
@@ -146,4 +279,56 @@ body {
     animation: none !important;
     transition: none !important;
   }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Range input — the hero meter. Styled to match the console, not the OS.
+   --------------------------------------------------------------------------- */
+
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--line);
+}
+.range::-moz-range-track {
+  height: 3px;
+  border-radius: 999px;
+  background: var(--line);
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -7px;
+  height: 17px;
+  width: 17px;
+  border-radius: 999px;
+  background: var(--ink);
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--ink);
+  transition: transform 0.12s ease;
+}
+.range::-moz-range-thumb {
+  height: 17px;
+  width: 17px;
+  border-radius: 999px;
+  background: var(--ink);
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+.range:active::-webkit-slider-thumb {
+  transform: scale(1.12);
 }

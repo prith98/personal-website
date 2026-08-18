@@ -1,78 +1,77 @@
-import Link from "next/link";
 import type { CaseStudy } from "@/lib/case-studies";
+import { Action } from "@/components/ui/Action";
+import { StatValue } from "@/components/ui/Stat";
+import { FigureFrame } from "./FigureImage";
 
 export function CaseStudyHeader({ study }: { study: CaseStudy }) {
   return (
-    <header className="pt-16 pb-4 sm:pt-24">
-      <Link
+    <header className="pb-4 pt-10 sm:pt-14">
+      <Action
         href="/work"
-        className="animate-rise link-underline font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted"
-        style={{ animationDelay: "0ms" }}
+        variant="quiet"
+        glyph={null}
+        className="animate-rise label"
       >
         ← Selected work
-      </Link>
+      </Action>
 
-      <p
-        className="animate-rise mt-8 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted"
-        style={{ animationDelay: "60ms" }}
-      >
-        {study.company} · {study.role} · {study.period}
-      </p>
+      <div className="mt-8 grid items-start gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+        <div>
+          <p
+            className="animate-rise label"
+            style={{ animationDelay: "60ms" }}
+          >
+            {study.company} · {study.role} · {study.period}
+          </p>
 
-      <h1
-        className="animate-rise mt-4 max-w-3xl font-serif text-[2.5rem] leading-[1.04] tracking-[-0.02em] text-foreground sm:text-6xl"
-        style={{ animationDelay: "120ms" }}
-      >
-        {study.title}
-      </h1>
+          <h1
+            className="animate-rise mt-4 max-w-[16ch] font-display text-[length:var(--step-1)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink"
+            style={{ animationDelay: "120ms" }}
+          >
+            {study.title}
+          </h1>
 
-      <p
-        className="animate-rise mt-6 max-w-2xl text-lg leading-relaxed text-foreground/80"
-        style={{ animationDelay: "180ms" }}
-      >
-        {study.summary}
-      </p>
+          <p
+            className="animate-rise mt-6 max-w-[56ch] text-[length:var(--step-lead)] leading-relaxed text-ink-2"
+            style={{ animationDelay: "180ms" }}
+          >
+            {study.summary}
+          </p>
 
-      <div
-        className="animate-rise mt-10 flex flex-wrap items-baseline gap-x-6 gap-y-4 border-t border-rule pt-6"
-        style={{ animationDelay: "240ms" }}
-      >
-        <span className="flex items-baseline gap-3">
-          <span className="font-serif text-5xl tracking-tight text-accent tabular-nums">
-            {study.headline.value}
-          </span>
-          <span className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted">
-            {study.headline.label}
-          </span>
-        </span>
+          <div
+            className="animate-rise mt-8 rounded-xl border border-line bg-surface px-5 py-4 shadow-panel"
+            style={{ animationDelay: "240ms" }}
+          >
+            <StatValue value={study.headline.value} size="md" />
+            <p className="label mt-2">{study.headline.label}</p>
+          </div>
 
-        {study.links?.length ? (
-          <span className="ml-auto flex flex-wrap gap-x-5 gap-y-2">
-            {study.links.map((l, i) => {
-              const external = l.href.startsWith("http");
-              // First link is the primary call to action; the rest are quieter.
-              const primary = i === 0;
-              return (
-                <a
+          {study.links?.length ? (
+            <div
+              className="animate-rise mt-6 flex flex-wrap items-center gap-x-4 gap-y-3"
+              style={{ animationDelay: "300ms" }}
+            >
+              {study.links.map((l, i) => (
+                <Action
                   key={l.href}
                   href={l.href}
-                  {...(external
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  className={`group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${
-                    primary
-                      ? "bg-foreground text-background hover:bg-accent"
-                      : "border border-rule bg-card/60 text-foreground hover:border-accent/40 hover:text-accent"
-                  }`}
+                  // The first link is the call to action; the rest are quieter.
+                  variant={i === 0 ? "primary" : "quiet"}
                 >
                   {l.label}
-                  <span className="transition-transform duration-300 group-hover:translate-x-0.5">
-                    {external ? "↗" : "→"}
-                  </span>
-                </a>
-              );
-            })}
-          </span>
+                </Action>
+              ))}
+            </div>
+          ) : null}
+        </div>
+
+        {study.cover ? (
+          <div
+            className="animate-rise lg:pt-8"
+            style={{ animationDelay: "260ms" }}
+          >
+            <FigureFrame figure={study.cover} />
+          </div>
         ) : null}
       </div>
     </header>

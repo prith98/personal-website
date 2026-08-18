@@ -20,24 +20,20 @@ export function FigureFrame({
 
   return (
     <figure>
-      {label ? (
-        <p className="mb-2 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-accent">
-          {label}
-        </p>
-      ) : null}
+      {label ? <p className="label mb-2 text-ink">{label}</p> : null}
 
-      <div className="overflow-hidden rounded-xl border border-rule bg-card/70">
+      <div className="overflow-hidden rounded-xl border border-line bg-sunk shadow-panel">
         <Image
           src={figure.src}
           alt={figure.alt}
           width={figure.width}
           height={figure.height}
           className="h-auto w-full"
-          sizes="(max-width: 640px) 100vw, 50vw"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 640px"
         />
       </div>
 
-      <figcaption className="mt-2.5 text-sm leading-relaxed text-muted">
+      <figcaption className="mt-2.5 text-[0.8125rem] leading-relaxed text-ink-3">
         {figure.caption}
       </figcaption>
     </figure>
@@ -46,7 +42,7 @@ export function FigureFrame({
 
 export function FigureImage({ figure }: { figure: Figure }) {
   return (
-    <div className="my-8">
+    <div className="my-9 max-w-[62ch]">
       <FigureFrame figure={figure} />
     </div>
   );

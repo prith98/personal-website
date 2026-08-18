@@ -43,6 +43,12 @@ export type CaseStudy = {
   period: string;
   summary: string;
   headline: Metric;
+  /**
+   * The listing image. A design portfolio that shows no pixels until you click
+   * something is failing at its one job, so every study carries a cover and
+   * the card renders it first.
+   */
+  cover?: Figure;
   problem: string[];
   owned: string[];
   /** What was explicitly not owned. Stating this is a credibility gain. */

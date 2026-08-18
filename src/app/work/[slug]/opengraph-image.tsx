@@ -10,12 +10,18 @@ export function generateStaticParams() {
   return caseStudies.filter((c) => !c.selfHosted).map((c) => ({ slug: c.slug }));
 }
 
-// Site palette from globals.css, not the cooler greys used by the root card.
-const CREAM = "#f6f3ec";
-const INK = "#1f1b16";
-const TAUPE = "#837b6e";
-const TERRACOTTA = "#b8472a";
-const RULE = "#e6dfd3";
+// The site palette, from globals.css.
+const GROUND = "#eff1f4";
+const INK = "#101319";
+const INK_3 = "#6e7684";
+const LINE = "#dde2e9";
+const ACCENT = "#0e7a4a";
+
+/** Mirrors splitDelta in ui/Stat.tsx — the space around the arrow matters. */
+function splitDelta(value: string): [string, string] | null {
+  const parts = value.split(/\s+(?:→|->)\s+/);
+  return parts.length === 2 ? [parts[0], parts[1]] : null;
+}
 
 export default async function CaseStudyOpengraphImage({
   params,
@@ -24,6 +30,7 @@ export default async function CaseStudyOpengraphImage({
 }) {
   const { slug } = await params;
   const study = getCaseStudy(slug);
+  const delta = study ? splitDelta(study.headline.value) : null;
 
   return new ImageResponse(
     (
@@ -34,18 +41,19 @@ export default async function CaseStudyOpengraphImage({
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: 80,
-          background: CREAM,
+          padding: 72,
+          background: GROUND,
           color: INK,
           fontFamily: "ui-sans-serif, system-ui, sans-serif",
         }}
       >
         <div
           style={{
-            fontSize: 22,
-            letterSpacing: 4,
+            display: "flex",
+            fontSize: 21,
+            letterSpacing: 3,
             textTransform: "uppercase",
-            color: TAUPE,
+            color: INK_3,
           }}
         >
           {study ? `${study.company} · ${study.period}` : "Selected work"}
@@ -53,11 +61,12 @@ export default async function CaseStudyOpengraphImage({
 
         <div
           style={{
+            display: "flex",
             fontSize: 76,
-            lineHeight: 1.1,
-            letterSpacing: -2,
-            fontFamily: "Georgia, serif",
-            maxWidth: 1000,
+            lineHeight: 1.04,
+            letterSpacing: -3,
+            fontWeight: 600,
+            maxWidth: 980,
           }}
         >
           {study ? study.title : "Selected work"}
@@ -67,31 +76,73 @@ export default async function CaseStudyOpengraphImage({
           <div
             style={{
               display: "flex",
-              alignItems: "baseline",
-              gap: 20,
-              borderTop: `2px solid ${RULE}`,
-              paddingTop: 32,
+              flexDirection: "column",
+              gap: 26,
             }}
           >
+            {/* The page divider: hairline, tick at 1/3. */}
             <div
               style={{
-                fontSize: 72,
-                fontFamily: "Georgia, serif",
-                color: TERRACOTTA,
-                lineHeight: 1,
+                display: "flex",
+                height: 1,
+                background: LINE,
+                position: "relative",
               }}
             >
-              {study.headline.value}
+              <div
+                style={{
+                  position: "absolute",
+                  left: "33.333%",
+                  top: -5,
+                  width: 1,
+                  height: 11,
+                  background: INK_3,
+                }}
+              />
             </div>
-            <div
-              style={{
-                fontSize: 24,
-                letterSpacing: 3,
-                textTransform: "uppercase",
-                color: TAUPE,
-              }}
-            >
-              {study.headline.label}
+
+            <div style={{ display: "flex", alignItems: "baseline", gap: 22 }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "baseline",
+                  gap: 12,
+                  fontSize: 66,
+                  fontWeight: 600,
+                  letterSpacing: -2,
+                  lineHeight: 1,
+                }}
+              >
+                {delta ? (
+                  <>
+                    <div style={{ display: "flex", color: INK_3 }}>
+                      {delta[0]}
+                    </div>
+                    <div style={{ display: "flex", color: INK_3, fontSize: 40 }}>
+                      →
+                    </div>
+                    <div style={{ display: "flex", color: ACCENT }}>
+                      {delta[1]}
+                    </div>
+                  </>
+                ) : (
+                  <div style={{ display: "flex", color: ACCENT }}>
+                    {study.headline.value}
+                  </div>
+                )}
+              </div>
+              <div
+                style={{
+                  display: "flex",
+                  fontSize: 20,
+                  letterSpacing: 2,
+                  textTransform: "uppercase",
+                  color: INK_3,
+                  maxWidth: 480,
+                }}
+              >
+                {study.headline.label}
+              </div>
             </div>
           </div>
         ) : null}

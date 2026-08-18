@@ -7,7 +7,7 @@ import { CaseStudyHeader } from "@/components/case-study/CaseStudyHeader";
 import { CaseStudySection } from "@/components/case-study/CaseStudySection";
 import { ProseBlocks } from "@/components/case-study/ProseBlocks";
 import { MetricRow } from "@/components/case-study/MetricRow";
-import { TagList } from "@/components/case-study/TagList";
+import { TagList } from "@/components/ui/Tag";
 import { EvidenceTable } from "@/components/case-study/EvidenceTable";
 import { FigureImage } from "@/components/case-study/FigureImage";
 import { ComparisonFigure } from "@/components/case-study/ComparisonFigure";
@@ -64,11 +64,14 @@ export default async function CaseStudyPage({
   return (
     <>
       <Nav />
-      <main className="mx-auto w-full max-w-4xl flex-1 px-6 sm:px-8">
+      <main
+        id="main"
+        className="mx-auto w-full max-w-[72rem] flex-1 px-5 sm:px-8"
+      >
         <CaseStudyHeader study={study} />
 
         <CaseStudySection number={step()} label="The problem" id="problem">
-          <div className="max-w-2xl space-y-4 text-lg leading-relaxed text-foreground/85">
+          <div className="prose-body max-w-[62ch]">
             {study.problem.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
@@ -76,12 +79,12 @@ export default async function CaseStudyPage({
         </CaseStudySection>
 
         <CaseStudySection number={step()} label="What I owned" id="owned">
-          <ul className="max-w-2xl space-y-2.5 text-foreground/80">
+          <ul className="max-w-[62ch] space-y-2.5 text-[0.9375rem] text-ink-2">
             {study.owned.map((o, i) => (
-              <li key={i} className="flex gap-2.5 leading-relaxed">
+              <li key={i} className="flex gap-3 leading-relaxed">
                 <span
                   aria-hidden
-                  className="mt-2 h-1 w-1 flex-shrink-0 rounded-full bg-accent"
+                  className="mt-[0.7em] h-px w-3 flex-none bg-ink-3/50"
                 />
                 <span>{o}</span>
               </li>
@@ -89,11 +92,9 @@ export default async function CaseStudyPage({
           </ul>
 
           {study.collaborated?.length ? (
-            <div className="mt-6 max-w-2xl border-l-2 border-rule pl-4">
-              <p className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted">
-                Not mine
-              </p>
-              <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-muted">
+            <div className="mt-7 max-w-[62ch] rounded-xl border border-line bg-sunk/50 px-5 py-4">
+              <p className="label text-ink">Not mine</p>
+              <ul className="mt-2.5 space-y-1.5 text-[0.875rem] leading-relaxed text-ink-3">
                 {study.collaborated.map((c, i) => (
                   <li key={i}>{c}</li>
                 ))}
@@ -132,7 +133,7 @@ export default async function CaseStudyPage({
 
         {study.costs?.length ? (
           <CaseStudySection number={step()} label="What each call cost" id="costs">
-            <p className="mb-6 max-w-2xl leading-relaxed text-muted">
+            <p className="mb-7 max-w-[62ch] leading-relaxed text-ink-3">
               Every decision above spent something. These are the trade-offs I
               took knowingly.
             </p>
@@ -146,7 +147,7 @@ export default async function CaseStudyPage({
 
         <CaseStudySection number={step()} label="Outcome" id="outcome">
           <MetricRow metrics={study.outcome.metrics} />
-          <div className="mt-8 max-w-2xl space-y-4 text-lg leading-relaxed text-foreground/85">
+          <div className="prose-body mt-9 max-w-[62ch]">
             {study.outcome.body.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
@@ -163,12 +164,12 @@ export default async function CaseStudyPage({
             label="Honest limits — what I'd do next"
             id="limits"
           >
-            <ul className="max-w-2xl space-y-4 text-foreground/80">
+            <ul className="max-w-[62ch] space-y-4 text-[0.9375rem] text-ink-2">
               {study.limits.map((l, i) => (
-                <li key={i} className="flex gap-2.5 leading-relaxed">
+                <li key={i} className="flex gap-3 leading-relaxed">
                   <span
                     aria-hidden
-                    className="mt-2 h-1 w-1 flex-shrink-0 rounded-full bg-accent"
+                    className="mt-[0.7em] h-px w-3 flex-none bg-ink-3/50"
                   />
                   <span>{l}</span>
                 </li>

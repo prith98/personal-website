@@ -50,7 +50,7 @@ function StepIndicator({ current }: { current: Step }) {
               <span
                 aria-hidden
                 className={`h-0.5 w-full rounded-full ${transition} ${
-                  done || active ? "bg-accent" : "bg-rule"
+                  done || active ? "bg-accent" : "bg-line"
                 }`}
               />
               <span
@@ -59,8 +59,8 @@ function StepIndicator({ current }: { current: Step }) {
                   active
                     ? "text-accent"
                     : done
-                      ? "text-foreground/60"
-                      : "text-muted/60"
+                      ? "text-ink/60"
+                      : "text-ink-3/60"
                 }`}
               >
                 {step.label}
@@ -79,13 +79,13 @@ export function MintBoltOnFlow() {
   const selected = BOLT_ONS.filter((b) => state.selectedIds.includes(b.id));
 
   return (
-    <div className="text-foreground">
+    <div className="text-ink">
       <StepIndicator current={state.step} />
 
       {state.step === "select" ? (
         <div>
-          <h4 className="font-serif text-xl tracking-tight">Choose your add-ons</h4>
-          <p className="mt-1 text-sm text-muted">
+          <h4 className="font-display text-xl tracking-tight">Choose your add-ons</h4>
+          <p className="mt-1 text-sm text-ink-3">
             Pick as many as you like. Your monthly total updates as you go.
           </p>
 
@@ -102,7 +102,7 @@ export function MintBoltOnFlow() {
                   className={`rounded-xl border p-4 text-left ${transition} ${
                     isOn
                       ? "border-accent bg-accent/10"
-                      : "border-rule bg-background/40 hover:border-accent/40"
+                      : "border-line bg-sunk/40 hover:border-accent/40"
                   }`}
                 >
                   <span className="flex items-start justify-between gap-3">
@@ -112,14 +112,14 @@ export function MintBoltOnFlow() {
                       className={`flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full border text-[0.6rem] ${
                         isOn
                           ? "border-accent bg-accent text-background"
-                          : "border-rule"
+                          : "border-line"
                       }`}
                     >
                       {isOn ? "✓" : ""}
                     </span>
                   </span>
-                  <span className="mt-1 block text-sm text-muted">{b.blurb}</span>
-                  <span className="mt-2 block font-mono text-xs text-foreground/70">
+                  <span className="mt-1 block text-sm text-ink-3">{b.blurb}</span>
+                  <span className="mt-2 block font-mono text-xs text-ink-2">
                     {formatUsd(b.monthlyCents)}/mo
                   </span>
                 </button>
@@ -127,13 +127,13 @@ export function MintBoltOnFlow() {
             })}
           </div>
 
-          <div className="mt-5 flex items-center justify-between rounded-xl border border-rule bg-background/50 px-4 py-3">
-            <span className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted">
+          <div className="mt-5 flex items-center justify-between rounded-xl border border-line bg-sunk/50 px-4 py-3">
+            <span className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-3">
               Added to your bill
             </span>
-            <span aria-live="polite" className="font-serif text-2xl text-accent tabular-nums">
+            <span aria-live="polite" className="font-display text-2xl text-accent tabular-nums">
               {formatUsd(totalCents)}
-              <span className="ml-1 font-mono text-xs text-muted">/mo</span>
+              <span className="ml-1 font-mono text-xs text-ink-3">/mo</span>
             </span>
           </div>
         </div>
@@ -141,24 +141,24 @@ export function MintBoltOnFlow() {
 
       {state.step === "confirm" ? (
         <div>
-          <h4 className="font-serif text-xl tracking-tight">Review your changes</h4>
-          <ul className="mt-5 divide-y divide-rule border-y border-rule">
+          <h4 className="font-display text-xl tracking-tight">Review your changes</h4>
+          <ul className="mt-5 divide-y divide-rule border-y border-line">
             {selected.map((b) => (
               <li key={b.id} className="flex items-center justify-between gap-4 py-3">
                 <span>{b.name}</span>
-                <span className="font-mono text-sm text-foreground/70 tabular-nums">
+                <span className="font-mono text-sm text-ink-2 tabular-nums">
                   {formatUsd(b.monthlyCents)}/mo
                 </span>
               </li>
             ))}
           </ul>
           <div className="mt-4 flex items-center justify-between">
-            <span className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted">
+            <span className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-3">
               New monthly total
             </span>
-            <span className="font-serif text-2xl text-accent tabular-nums">
+            <span className="font-display text-2xl text-accent tabular-nums">
               {formatUsd(totalCents)}
-              <span className="ml-1 font-mono text-xs text-muted">/mo</span>
+              <span className="ml-1 font-mono text-xs text-ink-3">/mo</span>
             </span>
           </div>
         </div>
@@ -166,8 +166,8 @@ export function MintBoltOnFlow() {
 
       {state.step === "payment" ? (
         <div>
-          <h4 className="font-serif text-xl tracking-tight">How would you like to pay?</h4>
-          <p className="mt-1 text-sm text-muted">
+          <h4 className="font-display text-xl tracking-tight">How would you like to pay?</h4>
+          <p className="mt-1 text-sm text-ink-3">
             {formatUsd(totalCents)} per month, starting next billing cycle.
           </p>
 
@@ -176,7 +176,7 @@ export function MintBoltOnFlow() {
             { title: "Other methods", methods: OTHER_METHODS },
           ].map((group) => (
             <div key={group.title} className="mt-5">
-              <p className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted">
+              <p className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-3">
                 {group.title}
               </p>
               <div role="radiogroup" aria-label={group.title} className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -192,17 +192,17 @@ export function MintBoltOnFlow() {
                       className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left ${transition} ${
                         isOn
                           ? "border-accent bg-accent/10"
-                          : "border-rule bg-background/40 hover:border-accent/40"
+                          : "border-line bg-sunk/40 hover:border-accent/40"
                       }`}
                     >
                       <span>
                         <span className="block font-medium">{m.name}</span>
-                        <span className="block text-sm text-muted">{m.detail}</span>
+                        <span className="block text-sm text-ink-3">{m.detail}</span>
                       </span>
                       <span
                         aria-hidden
                         className={`h-3 w-3 flex-shrink-0 rounded-full border ${
-                          isOn ? "border-accent bg-accent" : "border-rule"
+                          isOn ? "border-accent bg-accent" : "border-line"
                         }`}
                       />
                     </button>
@@ -212,7 +212,7 @@ export function MintBoltOnFlow() {
             </div>
           ))}
 
-          <label className="mt-6 flex cursor-pointer items-start gap-2.5 rounded-xl border border-dashed border-rule px-4 py-3">
+          <label className="mt-6 flex cursor-pointer items-start gap-2.5 rounded-xl border border-dashed border-line px-4 py-3">
             <input
               type="checkbox"
               checked={state.simulateFailure}
@@ -221,8 +221,8 @@ export function MintBoltOnFlow() {
               }
               className="mt-0.5 accent-[var(--accent)]"
             />
-            <span className="text-sm text-muted">
-              <span className="font-medium text-foreground/80">
+            <span className="text-sm text-ink-3">
+              <span className="font-medium text-ink-2">
                 Simulate a failed payment
               </span>{" "}
               — each provider fails differently. That is the point of this screen.
@@ -235,12 +235,12 @@ export function MintBoltOnFlow() {
         <div>
           {state.outcome.ok ? (
             <>
-              <h4 className="font-serif text-xl tracking-tight">You&rsquo;re all set</h4>
-              <p className="mt-2 leading-relaxed text-foreground/80">
+              <h4 className="font-display text-xl tracking-tight">You&rsquo;re all set</h4>
+              <p className="mt-2 leading-relaxed text-ink-2">
                 Your add-ons are active now. {formatUsd(totalCents)} per month has
                 been added to your bill, starting next cycle.
               </p>
-              <ul className="mt-5 divide-y divide-rule border-y border-rule">
+              <ul className="mt-5 divide-y divide-rule border-y border-line">
                 {selected.map((b) => (
                   <li key={b.id} className="flex items-center justify-between gap-4 py-3">
                     <span>{b.name}</span>
@@ -254,13 +254,13 @@ export function MintBoltOnFlow() {
               <p className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-accent">
                 Payment not completed
               </p>
-              <h4 className="mt-2 font-serif text-xl tracking-tight">
+              <h4 className="mt-2 font-display text-xl tracking-tight">
                 {state.outcome.headline}
               </h4>
-              <p className="mt-2 leading-relaxed text-foreground/80">
+              <p className="mt-2 leading-relaxed text-ink-2">
                 {state.outcome.detail}
               </p>
-              <p className="mt-4 rounded-xl border border-rule bg-background/50 px-4 py-3 text-sm text-muted">
+              <p className="mt-4 rounded-xl border border-line bg-sunk/50 px-4 py-3 text-sm text-ink-3">
                 {state.outcome.recovery}
               </p>
             </>
@@ -268,7 +268,7 @@ export function MintBoltOnFlow() {
         </div>
       ) : null}
 
-      <div className="mt-7 flex items-center justify-between gap-4 border-t border-rule pt-5">
+      <div className="mt-7 flex items-center justify-between gap-4 border-t border-line pt-5">
         <div>
           {state.step !== "select" ? (
             <button
@@ -286,7 +286,7 @@ export function MintBoltOnFlow() {
             <button
               type="button"
               onClick={() => dispatch({ type: "reset" })}
-              className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted hover:text-accent"
+              className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-ink-3 hover:text-accent"
             >
               Start over
             </button>
@@ -297,7 +297,7 @@ export function MintBoltOnFlow() {
               type="button"
               disabled={!canAdvance(state)}
               onClick={() => dispatch({ type: "submit" })}
-              className={`rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background ${transition} hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-foreground`}
+              className={`rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-surface ${transition} hover:bg-ink-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-ink`}
             >
               Confirm and pay
             </button>
@@ -306,7 +306,7 @@ export function MintBoltOnFlow() {
               type="button"
               disabled={!canAdvance(state)}
               onClick={() => dispatch({ type: "next" })}
-              className={`rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background ${transition} hover:bg-accent disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-foreground`}
+              className={`rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-surface ${transition} hover:bg-ink-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-ink`}
             >
               Continue
             </button>

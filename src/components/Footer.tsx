@@ -2,15 +2,15 @@ import { content } from "@/lib/content";
 
 export function Footer() {
   const year = new Date().getFullYear();
+
   return (
-    <footer className="mt-16 border-t border-rule">
-      <div className="mx-auto flex max-w-3xl items-center justify-between px-6 py-10 font-mono text-xs text-muted sm:px-8">
-        <p>
+    <footer className="mt-auto border-t border-line">
+      <div className="mx-auto flex max-w-[72rem] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-8 sm:px-8">
+        <p className="label">
           © {year} {content.name}
         </p>
-        <p className="flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-accent/70" />
-          Next.js · Vercel
+        <p className="label">
+          Designed and built in Next.js · Deployed on Vercel
         </p>
       </div>
     </footer>

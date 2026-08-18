@@ -1,54 +1,97 @@
 import { content } from "@/lib/content";
-import { SectionHeading } from "@/components/SectionHeading";
+import { Section } from "@/components/Section";
 import { Reveal } from "@/components/Reveal";
+import { Action } from "@/components/ui/Action";
 
 export function Experience() {
   if (content.experience.length === 0) return null;
 
   return (
-    <section className="py-16 sm:py-20">
-      <SectionHeading id="experience" label="Experience" number="05" />
-      <ol className="relative space-y-10 border-l border-rule pl-6 sm:pl-8">
+    <Section
+      id="experience"
+      label="Experience"
+      aside={
+        content.resumeUrl ? (
+          <Action
+            href={content.resumeUrl}
+            variant="quiet"
+            download
+            className="text-[0.8125rem]"
+          >
+            Resume (PDF)
+          </Action>
+        ) : null
+      }
+    >
+      <ol className="max-w-[70ch] space-y-12">
         {content.experience.map((entry, i) => (
-          <Reveal as="li" key={i} delay={i * 80} className="relative">
-            <span
-              aria-hidden
-              className="absolute -left-[1.6rem] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-background bg-accent sm:-left-[2.1rem]"
-            />
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
-              {entry.period}
-            </p>
-            <h3 className="mt-2 font-serif text-xl tracking-tight text-foreground">
-              {entry.role}
-              <span className="text-accent"> · {entry.company}</span>
-            </h3>
-            <ul className="mt-3 space-y-2 text-foreground/80">
-              {entry.bullets.map((b, j) => (
-                <li key={j} className="flex gap-2.5 leading-relaxed">
-                  <span aria-hidden className="mt-2 h-1 w-1 flex-shrink-0 rounded-full bg-accent/60" />
-                  <span>{b}</span>
-                </li>
-              ))}
-            </ul>
+          <Reveal as="li" key={`${entry.company}-${entry.period}`} delay={i * 60}>
+            <div className="grid gap-x-10 gap-y-3 sm:grid-cols-[8.5rem_minmax(0,1fr)]">
+              <p className="label pt-1 sm:text-right">{entry.period}</p>
+
+              <div>
+                <h3 className="font-display text-[1.1875rem] font-semibold leading-snug tracking-[-0.02em] text-ink">
+                  {entry.role}
+                </h3>
+                <p className="mt-0.5 text-[0.9375rem] text-ink-2">
+                  {entry.company}
+                </p>
+
+                <ul className="mt-4 space-y-2.5">
+                  {entry.bullets.map((b, j) => (
+                    <li
+                      key={j}
+                      className="flex gap-3 text-[0.9375rem] leading-relaxed text-ink-2"
+                    >
+                      <span
+                        aria-hidden
+                        className="mt-[0.7em] h-px w-3 flex-none bg-ink-3/50"
+                      />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </Reveal>
         ))}
       </ol>
 
-      {content.resumeUrl ? (
-        <Reveal className="mt-12">
-          <a
-            href={content.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 rounded-full border border-rule bg-card/60 px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-accent/40 hover:text-accent"
-          >
-            Download resume (PDF)
-            <span className="transition-transform duration-300 group-hover:translate-y-0.5">
-              ↓
-            </span>
-          </a>
+      {content.education.length ? (
+        <Reveal>
+          <div className="mt-14 max-w-[70ch] border-t border-line pt-8">
+            <h3 className="label mb-5 text-ink">Education</h3>
+            <ol className="space-y-4">
+              {content.education.map((entry) => (
+                <li
+                  key={entry.degree}
+                  className="grid gap-x-10 gap-y-1 sm:grid-cols-[8.5rem_minmax(0,1fr)]"
+                >
+                  <p className="label pt-0.5 sm:text-right">{entry.year}</p>
+                  <div>
+                    <p className="font-display text-[1.0625rem] font-semibold tracking-[-0.015em] text-ink">
+                      {entry.degree}
+                    </p>
+                    <p className="mt-0.5 text-[0.9375rem] text-ink-2">
+                      {entry.school} · {entry.location}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </Reveal>
       ) : null}
-    </section>
+
+      {content.resumeUrl ? (
+        <Reveal>
+          <div className="mt-10 lg:hidden">
+            <Action href={content.resumeUrl} variant="secondary" download>
+              Download resume
+            </Action>
+          </div>
+        </Reveal>
+      ) : null}
+    </Section>
   );
 }

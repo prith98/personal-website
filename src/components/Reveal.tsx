@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 type RevealProps = {
   children: React.ReactNode;
@@ -11,6 +11,13 @@ type RevealProps = {
   as?: "div" | "section" | "article" | "li";
 };
 
+/**
+ * Fades a block in as it enters the viewport.
+ *
+ * The visible class is toggled on the node directly rather than held in state.
+ * Revealing is a purely visual effect with no bearing on what React renders,
+ * so putting it in state only bought a re-render per element on scroll.
+ */
 export function Reveal({
   children,
   className,
@@ -18,14 +25,13 @@ export function Reveal({
   as: Tag = "div",
 }: RevealProps) {
   const ref = useRef<HTMLElement | null>(null);
-  const [shown, setShown] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setShown(true);
+      el.classList.add("is-visible");
       return;
     }
 
@@ -33,12 +39,12 @@ export function Reveal({
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            setShown(true);
+            entry.target.classList.add("is-visible");
             io.disconnect();
           }
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
     );
 
     io.observe(el);
@@ -50,7 +56,7 @@ export function Reveal({
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       ref={ref as any}
       data-reveal=""
-      className={`${shown ? "is-visible" : ""}${className ? ` ${className}` : ""}`}
+      className={className}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
     >
       {children}

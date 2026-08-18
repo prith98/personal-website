@@ -19,6 +19,16 @@ export const riftAnalyst: CaseStudy = {
     "Rift Analyst had the right data behind the wrong interface — a fan-art skin of the game client wrapped around numbers nobody could act on. I rebuilt the front end around one rule: no figure appears without its baseline. Then I measured whether it actually got better.",
   headline: { value: "0 of 39", label: "text elements below WCAG AA (was 6 of 25)" },
 
+  cover: {
+    src: "/work/rift-analyst/figure-2.jpg",
+    alt: "Rift Analyst after the rebuild: one creep-score figure measured against two role baselines, above four analysis entry points.",
+    caption: "After the rebuild — the same figure, read against the role that produced it.",
+    kind: "screenshot",
+    width: 1000,
+    height: 625,
+    device: "desktop",
+  },
+
   problem: [
     "Rift Analyst is an agent that scouts League of Legends players. The data layer was sound — typed Riot API clients, per-role baselines, a tool loop that grounds meta answers in the live patch. The interface was a League-client pastiche: hextech gold hairlines, a Roman display serif, a spinning emblem watermark, glows on everything.",
     "It had a point of view. It also had a set of problems that no amount of atmosphere fixes, and most of them were invisible until measured.",

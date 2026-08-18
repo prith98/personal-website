@@ -12,6 +12,8 @@ export type Project = {
   description: string;
   tech: string[];
   links: ProjectLink;
+  /** Slug of the case study covering this project, when one exists. */
+  caseStudy?: string;
 };
 
 export type ExperienceEntry = {
@@ -30,30 +32,65 @@ export type EducationEntry = {
 
 export const content = {
   name: "Prith Jaganathan",
-  role: "Full Stack Software Engineer",
+  role: "Product engineer — design & frontend",
   tagline:
-    "Full stack engineer who takes products from a rough idea through wireframes, interface, and shipped React — and owns the backend underneath.",
+    "Product engineer who takes an interface from a rough idea through wireframes to shipped React — owns the backend underneath it, and measures whether the design actually got better.",
 
   hero: {
-    headline: "Prith Jaganathan",
-    sub: "Full stack engineer. I take products from a rough idea through wireframes, interface, and shipped React — and own the backend underneath them.",
+    // Set on two lines on purpose: the break is the thesis, not a wrap.
+    lines: ["I design in code,", "and measure what ships."],
+    sub: "Product engineer, four years, mostly frontend. I take a vague request through wireframes, interface, and shipped React — and own the API and schema underneath, because the interface and the data model tend to argue and someone has to settle it.",
+    /** Three figures, each with its baseline where one exists. */
+    stats: [
+      { value: "99%", label: "completion, purchase flow" },
+      { value: "0→1", label: "creator program, model to payout" },
+      { value: "31% → 21%", label: "text failing WCAG AA" },
+    ],
+    availability: "Open to UI/UX- and AI-heavy product engineering roles",
+  },
+
+  /**
+   * Three rules, quoted from the case studies where they were actually applied.
+   * They are the argument this site is making, so they are stated on the home
+   * page rather than left buried three clicks in.
+   */
+  approach: {
+    note: "This site runs on the same three rules — the divider above is the meter, and no figure on the page appears without its label.",
+    principles: [
+      {
+        rule: "No figure appears without its baseline.",
+        body: "1.3 creep score a minute is an ordinary game for a support and a catastrophe for a mid-laner. A stat with no reference point isn't information, it's decoration — so every figure ships with the average it's measured against, and direction carries the sign so the reading survives greyscale.",
+        source: { label: "Rift Analyst", href: "/work/rift-analyst" },
+      },
+      {
+        rule: "Answer the anxious question where it's asked.",
+        body: "Money that is owed but not yet paid generates support tickets. So the bonus lifecycle is spelled out on the surface that shows it, not in a help centre. Find the moment a user would hesitate, and answer it there.",
+        source: { label: "Paylinq", href: "/work/paylinq-surfaces" },
+      },
+      {
+        rule: "Hue is a data channel, so the interface doesn't get any.",
+        body: "When chrome spends colour on buttons and borders, a green number and a green button look equally important. Keep surfaces, borders and controls achromatic and every saturated pixel on screen belongs to a reading.",
+        source: { label: "Rift Analyst", href: "/work/rift-analyst" },
+      },
+    ],
   },
 
   about: {
     paragraphs: [
       "Full stack engineer with 4 years of experience building consumer-facing products, most of it on the frontend. I like the part of the job where a vague request becomes a flow, then a set of screens, then something people actually use — and I stay on it through the API design and the database underneath, because the interface and the data model tend to argue with each other and someone has to settle it.",
-      "At Mint Mobile I replaced an SMS shortcode with a web purchase flow: 32 wireframes, four payment paths, 99% completion. At Paylinq I led a creator referral platform from zero and built the member and creator dashboards it runs on.",
+      "At Mint Mobile I replaced an SMS shortcode with a web purchase flow: 32 wireframes, four payment paths, 99% completion. At Paylinq I built a creator referral platform from the data model up, designed the member dashboard it pays out through, and took over a creator console someone else had built to put both surfaces back on one design system.",
       "I lean on Claude Code and Cursor heavily, and the honest effect is on scope rather than speed: I take on work I would previously have scoped down or handed off — designing in code and throwing away three versions of a screen before committing to one, or building the backend for a surface instead of waiting on someone else's. The judgment about what is worth building is still the job.",
     ],
-    currently: null as string | null,
   },
 
   projects: [
     {
       name: "Rift Analyst",
       tagline: "League of Legends analytics, in conversation",
+      // The interface argument lives in the case study; this entry covers what
+      // is underneath it, so the two are complementary rather than duplicated.
       description:
-        "Ask about a player and get an interactive card back — SVG radar charts across five performance axes, head-to-head comparisons, champion recommendations, and current-patch tier lists. The hard part was information design: match histories are dense and most stat sites bury the answer, so results stream in as cards shaped around the question rather than as tables. Underneath, a Claude tool loop on the Vercel AI SDK reads typed Riot API clients for ground-truth stats and the OP.GG MCP server for live builds and runes, so meta answers reflect the current patch instead of training data.",
+        "Ask about a player and get an interactive card back — SVG radar charts across five performance axes, head-to-head comparisons, and current-patch tier lists. Underneath, a Claude tool loop on the Vercel AI SDK reads typed Riot API clients for ground-truth stats and the OP.GG MCP server for live builds and runes, so meta answers reflect the current patch instead of training data.",
       tech: [
         "Next.js",
         "TypeScript",
@@ -67,6 +104,7 @@ export const content = {
         github: "https://github.com/prith98/league-chatbot",
         demo: "https://league-chatbot.vercel.app",
       },
+      caseStudy: "rift-analyst",
     },
     {
       name: "tokenomics",
@@ -108,12 +146,27 @@ export const content = {
     // },
   ] satisfies Project[],
 
+  /**
+   * `primary` answers the question in one line; `groups` is the reference list
+   * underneath it. Forty pills of equal weight answered nothing.
+   */
   skills: {
-    "Frontend & Design": ["TypeScript", "JavaScript", "React", "Next.js", "React Native", "Tailwind CSS", "Material UI", "Redux", "Figma", "Responsive Design"],
-    Backend: ["Node.js", "GraphQL", "Prisma", "Apollo", "Express", "PostgreSQL", "Python", "Go", "RESTful APIs"],
-    "AI/ML": ["Claude", "Cursor", "RAG", "LangChain", "LangGraph", "Vector Databases", "Agentic Workflows", "Model Monitoring"],
-    "Dev Tools": ["AWS", "Kubernetes", "Docker", "Snyk", "Datadog", "OpenSearch", "Cypress", "Jest", "Git", "Postman"],
-  } as Record<string, string[]>,
+    primary: [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "Node.js",
+      "PostgreSQL",
+      "Figma",
+    ],
+    groups: {
+      "Frontend & design": ["TypeScript", "JavaScript", "React", "Next.js", "React Native", "Tailwind CSS", "Material UI", "Redux", "Figma", "Responsive design", "Design systems"],
+      Backend: ["Node.js", "GraphQL", "Prisma", "Apollo", "Express", "PostgreSQL", "Python", "Go", "RESTful APIs"],
+      "AI tooling": ["Claude", "Claude Code", "Cursor", "Vercel AI SDK", "MCP", "RAG", "LangChain", "LangGraph", "Vector databases", "Agentic workflows", "Model monitoring"],
+      "Platform & QA": ["AWS", "Kubernetes", "Docker", "Datadog", "Snyk", "OpenSearch", "Cypress", "Jest", "Git", "Postman"],
+    } as Record<string, string[]>,
+  },
 
   experience: [
     {
@@ -121,8 +174,9 @@ export const content = {
       company: "Paylinq",
       period: "June 2026 — Present",
       bullets: [
-        "Led 0→1 development of the Creator Program, owning product design, database architecture, backend APIs, and the React frontend for a referral platform paying creators commission on customer sign-ups.",
-        "Designed and built the member and creator dashboards, including the referral attribution model — clicked, signed up, booking started, qualified — rendered as the interface itself.",
+        "Led the overhaul of the Creator Program, owning product design, database architecture, and backend APIs for a referral platform paying creators commission on customer sign-ups.",
+        "Designed and built the member dashboard and account surfaces, including the referral attribution model — clicked, signed up, booking started, qualified — rendered as the interface itself.",
+        "Took over an existing creator console and rebuilt it onto a shared design system — one accent source, ten statuses on a single four-tone table, and the member shell — cutting text failing WCAG AA from 31% to 21% across 972 audited nodes and taking phone navigation from 0 reachable destinations to 6.",
         "Owned end-to-end integration of the Expedia and Tremendous APIs, launching booking and rewards experiences that increased customer bookings and drove incremental revenue.",
         "Ran A/B tests with Optimizely across multiple funnels, analyzing conversion, completion, and engagement to identify higher-performing flows.",
         "Designed and implemented an AI tokenomics gateway over Claude models with dynamic model routing, membership-tier feature gating, usage tracking, and credit enforcement.",
